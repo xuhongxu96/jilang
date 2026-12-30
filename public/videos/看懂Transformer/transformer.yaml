@@ -1,0 +1,600 @@
+# How a transformer works, in two minutes (landscape, narrated by eSpeak NG).
+#
+# This is the example to read first. Every scene leans on a different part of
+# the language; the comment above it says which. The reference is in docs/.
+#   look and templates   lib/transformer-theme.yaml
+#   sound and media      make-media.py, next to this file
+id: 看懂Transformer
+title: How a transformer works
+format: landscape
+fps: 30
+include: [lib/transformer-theme.yaml]
+
+# Tunable values. "${name}" keeps the type, so numbers stay numbers.
+params:
+  night: "#0D1126"
+  paper: "#F6F3FF"
+  mist: "#A7AFDC"
+  violet: "#9C8CFF"
+  query: "#5CE1E6"
+  key: "#FFD166"
+  value: "#FF7AA2"
+  captionSize: 40
+  musicVolume: 0.5
+  showNotes: true # false drops the "illustrative numbers" notes
+
+defaults: { color: "${paper}", font: display }
+
+# Groups painted behind every scene, unless a scene picks its own.
+decorations:
+  glow:
+    - { type: box, class: abs, style: { left: -260, top: 560, width: 900, height: 900, radius: 999, background: "radial-gradient(circle, rgba(92, 225, 230, 0.13), transparent 68%)" } }
+    - { type: box, class: abs, style: { right: -240, top: -380, width: 1000, height: 1000, radius: 999, background: "radial-gradient(circle, rgba(156, 140, 255, 0.20), transparent 68%)" } }
+  dots:
+    - { type: box, class: layer, style: { opacity: 0.5, backgroundImage: "radial-gradient(#2B3570 2px, transparent 2px)", backgroundSize: "48px 48px" } }
+
+tracks:
+  - { type: audio, id: narration, src: videos/看懂Transformer/narration.m4a }
+  # A looping bed that steps back whenever the narration speaks
+  - type: audio
+    id: music
+    src: videos/看懂Transformer/music.m4a
+    volume: "${musicVolume}"
+    loop: true
+    fadeIn: 1.5s
+    fadeOut: 2.5s
+    duck: { under: narration, to: 0.35, attack: 0.4s, release: 0.9s, gap: 1.2s }
+  # Bilingual captions: one page per entry, `backticks` mark the key words
+  - type: captions
+    of: narration
+    class: subtitle
+    mute: # already on screen, word by word
+      - The cat saw a mouse and chased it.
+      - The sky is blue.
+    translate:
+      - { line: "You type a message, and an `AI` writes back.", to: "你发一条消息，`AI` 就会回复。" }
+      - { line: How does it choose each word?, to: 它是怎样选出每个词的？ }
+      - { line: "The answer is a design called the `transformer`.", to: "答案是一种叫 `Transformer` 的结构。" }
+      - { line: "Let's look inside.", to: 我们打开看看。 }
+      - { line: "First, the text is cut into small pieces, called `tokens`.", to: "首先，文字被切成小块，叫作`词元`。" }
+      - { line: "Each token becomes a list of numbers, called a `vector`.", to: "每个词元变成一串数字，叫作`向量`。" }
+      - { line: Think of it as a point on a map., to: 可以把它想成地图上的一个点。 }
+      - { line: "Words with similar meanings sit `close together`.", to: "意思相近的词，位置也`靠得近`。" }
+      - { line: "The model also records each token's `position`, so word order counts.", to: "模型还会记下每个词元的`位置`，所以词序也起作用。" }
+      - { line: "Now for the big idea: `attention`.", to: "接下来是最关键的想法：`注意力`。" }
+      - { line: What does the last word point to?, to: 最后这个词指的是什么？ }
+      - { line: "Attention lets each word `look back`, and decide which words matter.", to: "注意力让每个词`回头看`，判断哪些词更重要。" }
+      - { line: "Here, the strongest link goes to `mouse`.", to: "这里，最强的联系指向`老鼠`。" }
+      - { line: "To do this, every token makes `three` new vectors.", to: "为此，每个词元会生成`三个`新向量。" }
+      - { line: "The `query` asks: what am I looking for?", to: "`查询`在问：我要找什么？" }
+      - { line: "The `key` answers: this is what I contain.", to: "`键`回答：我这里有什么。" }
+      - { line: "The `value` holds the information to pass on.", to: "`值`存放要传递的信息。" }
+      - { line: "The better a query `matches` a key, the more of that value gets through.", to: "查询和键越`匹配`，传过去的值就越多。" }
+      - { line: "The matches become `percentages`, and they always add up to one hundred.", to: "匹配程度换算成`百分比`，加起来总是一百。" }
+      - { line: The model runs many of these searches at once., to: 模型会同时进行很多次这样的查找。 }
+      - { line: "Each one is called a `head`.", to: "每一次叫作一个`头`。" }
+      - { line: "One may follow `grammar`, while another follows `meaning`.", to: "有的关注`语法`，有的关注`意思`。" }
+      - { line: "Next, a small `neural network` works on each token.", to: "接着，一个小型`神经网络`处理每个词元。" }
+      - { line: "Attention plus this network makes one `block`.", to: "注意力加上这个网络，就是一个`层块`。" }
+      - { line: "Stack dozens of blocks, and simple links build up into `rich patterns`.", to: "叠上几十层，简单的联系就积累成`丰富的规律`。" }
+      - { line: "Finally, the model `scores` every possible next token.", to: "最后，模型给每个可能的下一个词元`打分`。" }
+      - { line: "It picks one, adds it to the text, and `runs again`.", to: "它选出一个，接在文字后面，然后`再来一遍`。" }
+      - { line: "Token by token, an answer appears.", to: 一个词元接一个词元，答案就出现了。 }
+      - { line: "So remember: tokens, attention, blocks, prediction.", to: 记住这四步：词元、注意力、层块、预测。 }
+      - { line: "That is a `transformer`!", to: "这就是 `Transformer`！" }
+
+scenes:
+  # ── 1 · Hook ─────────────────────────────────────────────────────────────
+  # video, lottie, stagger, slideOut, a signal that starts the next picture
+  - id: hook
+    class: night
+    decorations: false
+    endAt: { word: First, sentence: 5, offset: -0.5 }
+    transition: { type: wipe, duration: 0.6, direction: left }
+    children:
+      - { type: video, src: videos/看懂Transformer/network.mp4, muted: true, loop: true, style: { position: absolute, inset: 0, opacity: 0.75 } }
+      - type: column
+        id: chat
+        class: [abs, panel]
+        style: { left: 430, top: 170, width: 1060, height: 600 }
+        until: { word: transformer, sentence: 3, offset: -0.1 }
+        animate:
+          - { preset: popIn, when: 0.1 }
+          - { preset: slideOut, direction: up, options: { distance: 260 }, duration: 0.45 }
+        children:
+          - type: box
+            class: [abs, bubble]
+            style: { right: 48, top: 56, background: "${violet}", color: "${night}" }
+            animate: [{ preset: slideIn, direction: right, options: { distance: 120 }, when: { word: type, sentence: 1 } }]
+            children: [{ type: text, class: title, text: "Why is the sky blue?", style: { fontSize: 46 } }]
+          - type: row
+            class: [abs, bubble]
+            style: { left: 48, top: 220, height: 104, gap: 16, background: "#2A3370" }
+            stagger: 0.3s
+            at: { word: AI, sentence: 1 }
+            animate: [{ preset: slideIn, direction: left, options: { distance: 120 } }]
+            children:
+              # one node per item; each starts 0.3 s after the one before
+              - type: text
+                repeat: [Because, air, scatters, blue]
+                class: title
+                text: "${item}"
+                style: { fontSize: 46 }
+                animate: [{ preset: fadeIn, duration: 0.2 }]
+          - type: row
+            class: abs
+            style: { left: 48, top: 392, gap: 30 }
+            at: { word: How, sentence: 2 }
+            animate: [{ preset: fadeIn }]
+            children:
+              - { type: lottie, src: videos/看懂Transformer/thinking.json, style: { width: 160, height: 64 } }
+              - { type: text, class: label, text: "Which word comes next?", style: { fontSize: 44, color: "${key}" } }
+      # Starts when the chat window has gone, whatever the audio timing is
+      - type: column
+        class: middle
+        style: { top: 300, gap: 26 }
+        at: { signal: chat.disappear }
+        animate: [{ preset: popIn, duration: 0.6 }, { preset: move, options: { scale: 1.12 }, duration: 1.6, when: { word: look, sentence: 4 } }]
+        children:
+          - { type: text, class: hero, text: Transformer }
+          - { type: shape, shape: underline, thickness: 14, style: { width: 1020, height: 60, color: "${query}" }, animate: [{ preset: drawOn, duration: 0.7, when: { signal: chat.disappear, offset: 0.35 } }] }
+          - { type: text, class: label, text: "a two-minute tour", style: { fontSize: 48 }, animate: [{ preset: fadeIn, when: { word: "Let's", sentence: 4 } }] }
+
+  # ── 2 · Tokens and vectors ───────────────────────────────────────────────
+  # repeat over maps, grid, badges, a hand-drawn circle, pencil strokes
+  - id: tokens
+    class: night
+    endAt: { word: Now, sentence: 10, offset: -0.5 }
+    transition: { type: slide, duration: 0.6, direction: right }
+    children:
+      - { use: chapterTag, inputs: { no: "1", title: Tokens, han: "{词元|cí yuán}" } }
+      - { type: text, class: [middle, title], id: whole, text: The cat saw a mouse and chased it, style: { top: 452, align: center, fontSize: 60 }, animate: [{ preset: fadeIn, when: 0.3 }], until: { word: cut, sentence: 5, offset: 0.1 } }
+      - type: row
+        class: middle
+        style: { top: 440, gap: 22, alignItems: flex-start }
+        at: { signal: whole.disappear }
+        # starts mid-screen, then makes room for the panels
+        animate: [{ preset: move, options: { y: -256 }, duration: 0.7, when: { word: Each, sentence: 6, offset: -0.3 } }]
+        stagger: 0.07s
+        children:
+          - type: stack
+            repeat: [The, cat, saw, a, mouse, and, chased, it]
+            style: { height: 160 }
+            children:
+              - type: box
+                class: token
+                style: { padding: "0 32" }
+                animate: [{ preset: popIn }]
+                children: [{ type: text, class: title, text: "${item}", style: { fontSize: 50 } }]
+              - type: badge
+                style: { position: absolute, left: "calc(50% - 25px)", top: 106, width: 50, height: 50, background: "${query}", color: "${night}", shadow: none }
+                animate: [{ preset: popIn, when: { word: position, sentence: 9 } }]
+                children: [{ type: text, class: title, text: "${index}", style: { fontSize: 26 } }]
+      # A token as a list of numbers
+      - type: card
+        class: [abs, panel]
+        style: { left: 130, top: 392, width: 620, height: 456, gap: 24 }
+        animate: [{ preset: slideIn, direction: left, options: { distance: 160 }, when: { word: Each, sentence: 6 } }]
+        children:
+          - { type: text, class: title, text: "cat  =", style: { fontSize: 50, color: "${key}" } }
+          - type: grid
+            columns: 3
+            style: { width: 500, gap: 18 }
+            at: { word: numbers, sentence: 6, offset: -0.2 }
+            stagger: 0.08s
+            children:
+              - type: box
+                repeat: ["0.8", "-1.2", "0.3", "2.1", "-0.4", "0.9", "-0.7", "1.5", "…"]
+                style: { height: 78, radius: 16, background: "#262E63" }
+                animate: [{ preset: popIn }]
+                children: [{ type: text, class: label, text: "${item}", style: { color: "${paper}" } }]
+      # The same token as a point on a map
+      - type: stack
+        id: map
+        class: [abs, panel]
+        style: { left: 830, top: 392, width: 960, height: 456, overflow: hidden, backgroundImage: "linear-gradient(#2B3570 1px, transparent 1px), linear-gradient(90deg, #2B3570 1px, transparent 1px)", backgroundSize: "60px 60px" }
+        animate: [{ preset: slideIn, direction: right, options: { distance: 160 }, when: { word: Think, sentence: 7 } }]
+        children:
+          - type: row
+            repeat:
+              - { word: cat, x: 170, y: 96, color: "${key}" }
+              - { word: dog, x: 330, y: 176, color: "${key}" }
+              - { word: mouse, x: 170, y: 232, color: "${key}" }
+              - { word: car, x: 700, y: 82, color: "${query}" }
+              - { word: bus, x: 760, y: 170, color: "${query}" }
+              - { word: blue, x: 570, y: 326, color: "${value}" }
+              - { word: green, x: 690, y: 366, color: "${value}" }
+            class: abs
+            style: { left: "${item.x}", top: "${item.y}", gap: 12 }
+            animate: [{ preset: popIn, when: { word: point, sentence: 7 } }]
+            children:
+              - { type: box, style: { width: 26, height: 26, radius: 999, background: "${item.color}" } }
+              - { type: text, class: label, text: "${item.word}", style: { color: "${paper}" } }
+          - type: shape
+            repeat:
+              - { x: 70, y: 48, w: 430, h: 270, color: "${key}" }
+              - { x: 640, y: 40, w: 290, h: 214, color: "${query}" }
+              - { x: 500, y: 300, w: 390, h: 144, color: "${value}" }
+            shape: circle
+            thickness: 6
+            style: { position: absolute, left: "${item.x}", top: "${item.y}", width: "${item.w}", height: "${item.h}", color: "${item.color}" }
+            animate: [{ preset: drawOn, duration: 0.7, when: { word: similar, sentence: 8 } }]
+
+  # ── 3 · Attention ────────────────────────────────────────────────────────
+  # words that pop up as they are spoken, free SVG paths, shake, wiggle, move
+  - id: attention
+    class: night
+    endAt: { word: To, sentence: 15, offset: -0.5 }
+    transition: { type: fade, duration: 0.5 }
+    children:
+      - { use: chapterTag, inputs: { no: "2", title: Attention, han: "{注意力|zhù yì lì}" } }
+      - type: text
+        id: big
+        class: [middle, hero]
+        text: Attention
+        style: { top: 330, align: center, color: "${key}" }
+        at: { word: attention, sentence: 10, offset: -0.1 }
+        until: { word: The, sentence: 11, offset: -0.05 }
+        animate: [{ preset: popIn, duration: 0.4 }, { preset: shake, options: { x: 10, y: 8, rotate: 0.8 }, duration: 0.6, when: { word: attention, sentence: 10, offset: 0.2 } }, { preset: fadeOut, duration: 0.2 }]
+      # Links from "it" back to every earlier word: first equal, then weighted
+      - type: shape
+        repeat:
+          - { x: 328, top: 150 }
+          - { x: 490, top: 190 }
+          - { x: 657, top: 235 }
+          - { x: 799, top: 280 }
+          - { x: 978, top: 320 }
+          - { x: 1187, top: 380 }
+          - { x: 1407, top: 440 }
+        shape: path
+        viewBox: "0 0 1920 1080"
+        d: "M1607 588C1607 ${item.top} ${item.x} ${item.top} ${item.x} 588"
+        thickness: 4
+        dash: "3 14"
+        class: layer
+        style: { color: "${mist}" }
+        animate: [{ preset: drawOn, duration: 0.9, when: { word: look, sentence: 13 } }]
+      - type: shape
+        repeat:
+          - { x: 490, top: 190, w: 7, color: "${violet}" }
+          - { x: 1407, top: 440, w: 9, color: "${violet}" }
+          - { x: 978, top: 320, w: 20, color: "${key}" }
+        shape: path
+        viewBox: "0 0 1920 1080"
+        d: "M1607 588C1607 ${item.top} ${item.x} ${item.top} ${item.x} 588"
+        thickness: "${item.w}"
+        class: layer
+        style: { color: "${item.color}" }
+        animate: [{ preset: drawOn, duration: 0.8, when: { word: strongest, sentence: 14 } }]
+      - type: stack
+        repeat:
+          - { word: The, x: 263, w: 130 }
+          - { word: cat, x: 425, w: 130 }
+          - { word: saw, x: 587, w: 140 }
+          - { word: a, x: 759, w: 80 }
+          - { word: mouse, x: 871, w: 214 }
+          - { word: and, x: 1117, w: 140 }
+          - { word: chased, x: 1289, w: 236 }
+          - { word: it, x: 1557, w: 100 }
+        class: [abs, token]
+        style: { left: "${item.x}", top: 600, width: "${item.w}" }
+        at: { word: "${item.word}", sentence: 11 }
+        animate: [{ preset: popIn, duration: 0.35 }]
+        children: [{ type: text, class: title, text: "${item.word}", style: { fontSize: 52 } }]
+      # The question about "it"
+      - type: stack
+        class: abs
+        style: { left: 1557, top: 600, width: 100, height: 96 }
+        children:
+          - { type: shape, shape: circle, thickness: 9, style: { position: absolute, left: -24, top: -24, width: 150, height: 146, color: "${query}" }, animate: [{ preset: drawOn, duration: 0.6, when: { word: last, sentence: 12 } }] }
+      - type: badge
+        class: abs
+        style: { left: 1672, top: 496, width: 92, height: 92, background: "${query}", color: "${night}" }
+        at: { word: point, sentence: 12 }
+        until: { word: strongest, sentence: 14 }
+        animate: [{ preset: popIn }, { preset: wiggle, options: { amount: 14 }, duration: 0.9, when: { word: point, sentence: 12, offset: 0.5 } }, { preset: fadeOut, duration: 0.25 }]
+        children: [{ type: text, class: title, text: "?", style: { fontSize: 60 } }]
+      # The answer
+      - type: stack
+        class: [abs, tokenHot]
+        style: { left: 871, top: 600, width: 214 }
+        at: { word: mouse, sentence: 14, offset: -0.1 }
+        animate: [{ preset: fadeIn, duration: 0.2 }, { preset: pulse, options: { amount: 0.2 }, when: { word: mouse, sentence: 14 } }]
+        children: [{ type: text, class: title, text: mouse, style: { fontSize: 52, color: "${night}" } }]
+      - { type: audio, src: videos/看懂Transformer/chime.mp3, volume: 0.5, at: { word: mouse, sentence: 14 } }
+      - { type: text, class: [middle, label], text: "it  =  the mouse", style: { top: 750, align: center, fontSize: 48, color: "${key}" }, animate: [{ preset: fadeIn, when: { word: mouse, sentence: 14, offset: 0.2 } }] }
+
+  # ── 4 · Query, key, value ────────────────────────────────────────────────
+  # an element with required inputs, and a line that morphs into another
+  - id: vectors
+    class: night
+    endAt: { word: The, sentence: 20, offset: -0.5 }
+    transition: { type: slide, duration: 0.6, direction: right }
+    children:
+      - { use: chapterTag, inputs: { no: "2", title: "Query, key, value", han: "{查询|chá xún} {键|jiàn} {值|zhí}" } }
+      - type: stack
+        class: [abs, token]
+        style: { left: 890, top: 152, width: 140 }
+        animate: [{ preset: popIn, when: 0.4 }]
+        children: [{ type: text, class: title, text: it, style: { fontSize: 56 } }]
+      - type: shape
+        repeat:
+          - { x: 350, color: "${query}" }
+          - { x: 960, color: "${key}" }
+          - { x: 1570, color: "${value}" }
+        shape: path
+        viewBox: "0 0 1920 1080"
+        d: "M960 256C960 320 ${item.x} 280 ${item.x} 356"
+        thickness: 7
+        class: layer
+        style: { color: "${item.color}" }
+        animate: [{ preset: drawOn, duration: 0.6, when: { word: three, sentence: 15 } }]
+      - type: row
+        class: abs
+        style: { left: 100, top: 372, width: 1720, gap: 110 }
+        children:
+          - { use: vectorCard, inputs: { letter: Q, name: Query, line: "What am I looking for?", look: isQuery, tint: "${query}", when: { word: query, sentence: 16 } } }
+          - { use: vectorCard, inputs: { letter: K, name: Key, line: "This is what I contain.", look: isKey, tint: "${key}", when: { word: key, sentence: 17 } } }
+          - { use: vectorCard, inputs: { letter: V, name: Value, line: "Information to pass on", look: isValue, tint: "${value}", when: { word: value, sentence: 18 } } }
+      # The key's wave bends until it matches the query's wave
+      - type: stack
+        class: abs
+        style: { left: 100, top: 676, width: 1720, height: 190 }
+        animate: [{ preset: fadeIn, when: { word: The, sentence: 19 } }]
+        children:
+          - { type: shape, shape: path, viewBox: "0 0 1110 160", thickness: 12, d: "M0 80C60 -10 120 -10 185 80C250 170 310 170 370 80C430 -10 490 -10 555 80C620 170 680 170 740 80C800 -10 860 -10 925 80C990 170 1050 170 1110 80", style: { position: absolute, left: 0, top: 15, width: 1110, height: 160, color: "${query}" } }
+          - type: shape
+            shape: path
+            viewBox: "0 0 1110 160"
+            thickness: 12
+            dash: "2 22"
+            d: "M0 60C60 140 120 150 185 110C250 70 310 40 370 50C430 60 490 150 555 130C620 110 680 20 740 30C800 40 860 130 925 120C990 110 1050 40 1110 60"
+            style: { position: absolute, left: 0, top: 15, width: 1110, height: 160, color: "${key}" }
+            animate: [{ preset: morph, path: "M0 80C60 -10 120 -10 185 80C250 170 310 170 370 80C430 -10 490 -10 555 80C620 170 680 170 740 80C800 -10 860 -10 925 80C990 170 1050 170 1110 80", duration: 1.2, when: { word: matches, sentence: 19 } }]
+          - { type: shape, shape: arrow, direction: right, thickness: 18, style: { position: absolute, left: 1180, top: 40, width: 220, height: 110, color: "${value}" }, animate: [{ preset: drawOn, duration: 0.6, when: { word: more, sentence: 19 } }] }
+          - { type: text, class: title, text: more value, style: { position: absolute, left: 1440, top: 62, color: "${value}", fontSize: 52 }, animate: [{ preset: popIn, when: { word: value, sentence: 19 } }] }
+
+  # ── 5 · Scores and heads ─────────────────────────────────────────────────
+  # staggered bars, a param-controlled note, and a 4 × 2 grid from one node
+  - id: heads
+    class: night
+    endAt: { word: Next, sentence: 24, offset: -0.5 }
+    transition: { type: fade, duration: 0.5 }
+    children:
+      - { use: chapterTag, inputs: { no: "2", title: Many heads, han: "{多头|duō tóu}" } }
+      - type: column
+        id: scores
+        class: middle
+        style: { top: 176, gap: 26 }
+        until: { word: The, sentence: 21, offset: -0.1 }
+        animate: [{ preset: slideOut, direction: left, options: { distance: 500 }, duration: 0.45 }]
+        children:
+          - { type: text, class: title, text: "How much does “it” look at each word?", style: { fontSize: 52 }, animate: [{ preset: fadeIn, when: 0.3 }] }
+          - use: scoreBar
+            repeat:
+              - { word: mouse, percent: 62%, width: 533, color: "${key}" }
+              - { word: chased, percent: 18%, width: 155, color: "${violet}" }
+              - { word: cat, percent: 12%, width: 103, color: "${violet}" }
+              - { word: the rest, percent: 8%, width: 69, color: "#5A66B5" }
+            inputs: { word: "${item.word}", percent: "${item.percent}", width: "${item.width}", color: "${item.color}", when: { word: percentages, sentence: 20 } }
+          - type: banner
+            style: { background: "${key}", color: "${night}", radius: 999, padding: "14 44" }
+            animate: [{ preset: popIn, when: { word: hundred, sentence: 20, offset: -0.2 } }]
+            children: [{ type: text, class: title, text: "= 100%", style: { fontSize: 50 } }]
+      - { type: text, if: "${showNotes}", class: [abs, small], text: Illustrative numbers, style: { right: 72, top: 70 }, until: { signal: scores.disappear } }
+      - type: grid
+        columns: 4
+        class: abs
+        style: { left: 130, top: 190, width: 1660, gap: 34 }
+        at: { signal: scores.disappear }
+        stagger: 0.1s
+        children:
+          - type: card
+            repeat:
+              - { no: 1, d: "M360 70C360 20 300 20 300 70M300 70C300 20 230 20 230 70M230 70C230 20 90 20 90 70" }
+              - { no: 2, d: "M360 70C360 -30 210 -30 210 70M210 70C210 10 90 10 90 70" }
+              - { no: 3, d: "M360 70C360 -40 30 -40 30 70" }
+              - { no: 4, d: "M150 70C150 30 90 30 90 70M300 70C300 30 230 30 230 70" }
+              - { no: 5, d: "M300 70C300 0 90 0 90 70" }
+              - { no: 6, d: "M230 70C230 20 30 20 30 70M360 70C360 30 300 30 300 70" }
+              - { no: 7, d: "M360 70C360 0 150 0 150 70" }
+              - { no: 8, d: "M210 70C210 10 30 10 30 70M360 70C360 10 230 10 230 70" }
+            class: panel
+            id: head-${index}
+            style: { height: 292, gap: 26, radius: 28 }
+            animate: [{ preset: popIn }]
+            children:
+              - { type: text, class: label, text: "Head ${item.no}", style: { fontSize: 34 } }
+              - { type: shape, shape: path, viewBox: "0 0 390 80", thickness: 6, d: "${item.d}", style: { width: 390, height: 80, color: "${query}", scale: 0.87 } }
+              - { type: box, style: { width: 340, height: 14, radius: 8, background: "repeating-linear-gradient(90deg, #5A66B5 0 34px, transparent 34px 51px)" } }
+      # Two of them get a name
+      - type: stack
+        class: layer
+        children:
+          - type: stack
+            repeat:
+              - { word: grammar, x: 130, color: "${query}" }
+              - { word: meaning, x: 554, color: "${key}" }
+            class: abs
+            style: { left: "${item.x}", top: 190, width: 390, height: 292, radius: 28, border: "6px solid ${item.color}" }
+            at: { word: "${item.word}", sentence: 23, offset: -0.1 }
+            animate: [{ preset: fadeIn, duration: 0.2 }]
+            children:
+              - type: banner
+                class: abs
+                style: { left: 62, top: 254, width: 260, padding: "10 0", radius: 999, background: "${item.color}", color: "${night}" }
+                animate: [{ preset: popIn }]
+                children: [{ type: text, class: title, text: "${item.word}", style: { fontSize: 38 } }]
+
+  # ── 6 · Blocks ───────────────────────────────────────────────────────────
+  # an image painted on with `reveal`, then a slow zoom with `crop`
+  - id: blocks
+    class: night
+    decorations: [dots, glow]
+    endAt: { word: Finally, sentence: 27, offset: -0.5 }
+    transition: { type: wipe, duration: 0.6, direction: up }
+    children:
+      - { use: chapterTag, inputs: { no: "3", title: Blocks, han: "{层块|céng kuài}" } }
+      - type: column
+        class: abs
+        style: { left: 150, top: 176, width: 760, gap: 34 }
+        children:
+          - type: card
+            class: panel
+            style: { width: 640, height: 392, gap: 16 }
+            animate: [{ preset: slideIn, direction: up, options: { distance: 80 }, when: 0.3 }]
+            children:
+              - { type: text, class: title, text: Neural network, style: { fontSize: 42, color: "${violet}" } }
+              - type: image
+                src: videos/看懂Transformer/neurons.svg
+                style: { width: 380, height: 300, radius: 28 }
+                reveal: { d: "M0 500L1000 500", thickness: 1100 }
+                animate:
+                  - { preset: drawOn, duration: 1.1, when: { word: neural, sentence: 24 } }
+                  - { preset: crop, to: [0.28, 0.18, 0.44, 0.44], duration: 1, when: { word: works, sentence: 24 } }
+                  - { preset: crop, to: [0, 0, 1, 1], duration: 1, when: { word: Attention, sentence: 25 } }
+          - type: card
+            class: panel
+            style: { width: 640, height: 200, gap: 22 }
+            animate: [{ preset: slideIn, direction: down, options: { distance: 80 }, when: { word: Attention, sentence: 25 } }]
+            children:
+              - { type: text, class: title, text: Attention, style: { fontSize: 42, color: "${key}" } }
+              - { type: shape, shape: path, viewBox: "0 0 390 80", thickness: 7, d: "M360 70C360 -30 210 -30 210 70M210 70C210 10 90 10 90 70M360 70C360 -40 30 -40 30 70", style: { width: 390, height: 80, color: "${key}" } }
+      - { type: shape, brush: pencil, shape: path, viewBox: "0 0 760 720", thickness: 14, d: "M700 30C500 -10 120 -10 40 40C0 120 0 600 40 680C160 720 600 720 710 680C750 600 750 120 690 20", style: { position: absolute, left: 150, top: 142, width: 760, height: 720, color: "${query}" }, animate: [{ preset: drawOn, duration: 1, when: { word: makes, sentence: 25 } }] }
+      - type: banner
+        class: abs
+        style: { left: 420, top: 822, padding: "8 40", radius: 999, background: "${query}", color: "${night}" }
+        animate: [{ preset: popIn, when: { word: block, sentence: 25, offset: -0.1 } }]
+        children: [{ type: text, class: title, text: one block, style: { fontSize: 38 } }]
+      # Slabs land one after another, from the bottom up
+      - type: column
+        class: abs
+        style: { left: 1080, top: 190, width: 460, gap: 14, flexDirection: column-reverse }
+        stagger: 0.14s
+        at: { word: Stack, sentence: 26 }
+        children:
+          - type: box
+            repeat: [0.35, 0.42, 0.5, 0.58, 0.66, 0.74, 0.82, 0.9, 1]
+            style: { width: 460, height: 58, radius: 16, background: "linear-gradient(90deg, ${query}, ${violet})", opacity: "${item}" }
+            animate: [{ preset: slideIn, direction: up, options: { distance: 240 }, duration: 0.5, easing: bouncy }]
+      - { type: text, class: [abs, label], text: "× dozens", style: { left: 1210, top: 836, fontSize: 40, color: "${paper}" }, animate: [{ preset: fadeIn, when: { word: dozens, sentence: 26 } }] }
+      - { type: shape, shape: arrow, direction: up, thickness: 10, style: { position: absolute, left: 1580, top: 290, width: 120, height: 440, color: "${mist}" }, animate: [{ preset: drawOn, duration: 1.2, when: { word: simple, sentence: 26 } }] }
+      - { type: text, class: [abs, title], text: simple links, style: { left: 1570, top: 756, fontSize: 40, color: "${query}" }, animate: [{ preset: fadeIn, when: { word: simple, sentence: 26 } }] }
+      - { type: text, class: [abs, title], text: rich patterns, style: { left: 1570, top: 200, fontSize: 40, color: "${violet}" }, animate: [{ preset: popIn, when: { word: rich, sentence: 26 } }] }
+
+  # ── 7 · Prediction ───────────────────────────────────────────────────────
+  # karaoke, chained moves, drawOff, scene-long audio cues
+  - id: prediction
+    class: night
+    endAt: { word: So, sentence: 31, offset: -0.5 }
+    transition: { type: fade, duration: 0.5 }
+    children:
+      - { use: chapterTag, inputs: { no: "4", title: Prediction, han: "{预测|yù cè}" } }
+      - type: row
+        class: abs
+        style: { left: 150, top: 190, gap: 20, height: 96 }
+        children:
+          - type: stack
+            repeat: [The, sky, is]
+            class: token
+            style: { padding: "0 30" }
+            animate: [{ preset: popIn, when: 0.4 }]
+            children: [{ type: text, class: title, text: "${item}", style: { fontSize: 50 } }]
+          - type: stack
+            style: { width: 160, height: 96, radius: 20, border: "4px dashed ${key}" }
+            children:
+              - { type: lottie, src: videos/看懂Transformer/thinking.json, style: { width: 120, height: 48 }, until: { word: blue, sentence: 28 } }
+              - type: stack
+                class: [abs, tokenHot]
+                style: { inset: -4, height: 96 }
+                at: { word: blue, sentence: 28 }
+                animate: [{ preset: popIn, duration: 0.35 }]
+                children: [{ type: text, class: title, text: blue, style: { fontSize: 50, color: "${night}" } }]
+          # Token by token
+          - type: row
+            style: { gap: 20 }
+            at: { word: Token, sentence: 30 }
+            stagger: 0.55s
+            children:
+              - type: stack
+                repeat: [because, air, scatters, it]
+                class: token
+                style: { padding: "0 30" }
+                animate: [{ preset: popIn, duration: 0.35 }]
+                children: [{ type: text, class: title, text: "${item}", style: { fontSize: 50 } }]
+      - { type: audio, src: videos/看懂Transformer/pop.mp3, volume: 0.35, at: { word: blue, sentence: 28 } }
+      - type: column
+        id: odds
+        class: abs
+        style: { left: 150, top: 392, gap: 26 }
+        children:
+          - use: scoreBar
+            repeat:
+              - { word: blue, percent: 71%, width: 611, color: "${key}" }
+              - { word: clear, percent: 14%, width: 120, color: "${violet}" }
+              - { word: falling, percent: 6%, width: 52, color: "${violet}" }
+              - { word: others, percent: 9%, width: 77, color: "#5A66B5" }
+            inputs: { word: "${item.word}", percent: "${item.percent}", width: "${item.width}", color: "${item.color}", when: { word: scores, sentence: 27 } }
+      - { type: text, if: "${showNotes}", class: [abs, small], text: Illustrative numbers, style: { left: 388, top: 770 } }
+      # The loop: pick, add, run again
+      - type: shape
+        shape: path
+        viewBox: "0 0 1920 1080"
+        d: "M1400 424C1720 424 1720 238 1540 238M1572 212L1540 238L1572 264"
+        thickness: 10
+        class: layer
+        style: { color: "${key}" }
+        until: { word: Token, sentence: 30, offset: -0.1 }
+        animate: [{ preset: drawOn, duration: 0.8, when: { word: adds, sentence: 29 } }, { preset: drawOff, duration: 0.4 }]
+      - type: column
+        class: [abs, panel]
+        style: { left: 1480, top: 470, width: 320, height: 300, gap: 18 }
+        animate: [{ preset: slideIn, direction: right, options: { distance: 200 }, when: { word: It, sentence: 29 } }]
+        children:
+          - type: text
+            repeat: [{ say: picks, show: 1  pick }, { say: adds, show: 2  add }, { say: again, show: 3  repeat }]
+            class: title
+            text: "${item.show}"
+            style: { fontSize: 42 }
+            animate: [{ preset: fadeIn, when: { word: "${item.say}", sentence: 29 } }, { preset: pulse, options: { amount: 0.14 }, when: { word: "${item.say}", sentence: 29, offset: 0.1 } }]
+
+  # ── 8 · Recap ────────────────────────────────────────────────────────────
+  # one karaoke line drives the four cards; `auto` ends with the narration
+  - id: recap
+    class: night
+    decorations: glow
+    duration: auto
+    children:
+      - { type: video, src: videos/看懂Transformer/network.mp4, muted: true, loop: true, style: { position: absolute, inset: 0, opacity: 0.45 } }
+      - type: text
+        id: line
+        class: [middle, title]
+        text: "tokens, attention, blocks, prediction"
+        karaoke: { in: narration }
+        style: { top: 180, align: center, fontSize: 66, color: "#5A66B5", highlightColor: "${paper}" }
+        until: { word: That, sentence: 32, offset: -0.1 }
+        animate: [{ preset: fadeIn, when: 0.3 }, { preset: fadeOut, duration: 0.25 }]
+      - type: row
+        class: abs
+        style: { left: 110, top: 400, width: 1700, gap: 40 }
+        stagger: 0.12s
+        children:
+          - type: card
+            repeat:
+              - { say: tokens, title: Tokens, han: "{词元|cí yuán}", color: "${query}" }
+              - { say: attention, title: Attention, han: "{注意力|zhù yì lì}", color: "${key}" }
+              - { say: blocks, title: Blocks, han: "{层块|céng kuài}", color: "${violet}" }
+              - { say: prediction, title: Prediction, han: "{预测|yù cè}", color: "${value}" }
+            class: panel
+            style: { width: 395, height: 330, gap: 28, border: "4px solid ${item.color}" }
+            animate: [{ preset: popIn }, { preset: pulse, options: { amount: 0.1 }, when: { word: "${item.say}", sentence: 31 } }]
+            children:
+              - { type: text, class: title, text: "${item.title}", style: { fontSize: 50, color: "${item.color}" } }
+              - { type: text, class: hanzi, text: "${item.han}", style: { fontSize: 64, rubySize: 28 } }
+      - type: text
+        class: [middle, title]
+        text: "That’s a transformer!"
+        style: { top: 156, align: center, fontSize: 112 }
+        at: { word: That, sentence: 32 }
+        animate: [{ preset: popIn, duration: 0.6 }]
+      - { type: audio, src: videos/看懂Transformer/chime.mp3, volume: 0.5, at: { word: transformer, sentence: 32 } }

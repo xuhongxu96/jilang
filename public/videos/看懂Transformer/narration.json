@@ -1,0 +1,2123 @@
+{
+ "schemaVersion": 1,
+ "name": "Transformer",
+ "language": "English",
+ "durationMs": 115961,
+ "sentences": [
+  {
+   "id": "1d18e0d6-9a25-579a-9470-a5d2d3d40ba1",
+   "text": "You type a message, and an AI writes back.",
+   "startMs": 500,
+   "endMs": 3204,
+   "characters": [
+    {
+     "id": "b584fe46-c9f2-5bb2-ad6b-d745ff9702c0",
+     "text": "You",
+     "startMs": 500,
+     "endMs": 625,
+     "spoken": true
+    },
+    {
+     "id": "63510279-75f1-5eb5-a337-dbfb3c523dc2",
+     "text": "type",
+     "startMs": 625,
+     "endMs": 971,
+     "spoken": true
+    },
+    {
+     "id": "a7fd9ac5-6b77-5e96-bff6-25579a494a64",
+     "text": "a",
+     "startMs": 971,
+     "endMs": 1044,
+     "spoken": true
+    },
+    {
+     "id": "38ab7e5b-2e6e-559c-baa5-e717cecf55d4",
+     "text": "message",
+     "startMs": 1044,
+     "endMs": 1814,
+     "spoken": true
+    },
+    {
+     "id": "887f1a04-20eb-5874-9602-967f90e504dd",
+     "text": "and",
+     "startMs": 1814,
+     "endMs": 1998,
+     "spoken": true
+    },
+    {
+     "id": "5c71f82a-ce29-5901-bb86-37e8b0fced8d",
+     "text": "an",
+     "startMs": 1998,
+     "endMs": 2059,
+     "spoken": true
+    },
+    {
+     "id": "63d20924-384b-580e-8c73-dc6f77d8b83b",
+     "text": "AI",
+     "startMs": 2059,
+     "endMs": 2392,
+     "spoken": true
+    },
+    {
+     "id": "181df6d2-a35b-5a24-9149-ef91e5ea5ef9",
+     "text": "writes",
+     "startMs": 2392,
+     "endMs": 2785,
+     "spoken": true
+    },
+    {
+     "id": "9733be5d-66a0-5a6e-a8b1-becbaa85d192",
+     "text": "back",
+     "startMs": 2785,
+     "endMs": 3204,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "eddc14f6-551f-5587-bc69-6d71573587d2",
+   "text": "How does it choose each word?",
+   "startMs": 3554,
+   "endMs": 5299,
+   "characters": [
+    {
+     "id": "3e0d8865-57be-5e37-a949-41d246b59a76",
+     "text": "How",
+     "startMs": 3554,
+     "endMs": 3765,
+     "spoken": true
+    },
+    {
+     "id": "9c0a768a-ebe6-5c0b-9905-6e70c6bf1149",
+     "text": "does",
+     "startMs": 3765,
+     "endMs": 4029,
+     "spoken": true
+    },
+    {
+     "id": "0930e0ca-0431-53df-b18b-0a72794d1db0",
+     "text": "it",
+     "startMs": 4029,
+     "endMs": 4208,
+     "spoken": true
+    },
+    {
+     "id": "6f8c77ea-7694-50fa-9190-508b5921c88d",
+     "text": "choose",
+     "startMs": 4208,
+     "endMs": 4556,
+     "spoken": true
+    },
+    {
+     "id": "50cb50e8-b4f5-5a70-8139-b07692419851",
+     "text": "each",
+     "startMs": 4556,
+     "endMs": 4841,
+     "spoken": true
+    },
+    {
+     "id": "fcf79e57-c9c4-5e54-910a-4fb4c8f3b920",
+     "text": "word",
+     "startMs": 4841,
+     "endMs": 5299,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "599f8d05-2e60-59a4-b307-0ff4cefbe760",
+   "text": "The answer is a design called the transformer.",
+   "startMs": 5998,
+   "endMs": 8630,
+   "characters": [
+    {
+     "id": "caf2af1e-2784-5d56-8ad2-d784e8daae99",
+     "text": "The",
+     "startMs": 5998,
+     "endMs": 6111,
+     "spoken": true
+    },
+    {
+     "id": "5b35daa6-2a04-5191-bb30-eaa93e338a14",
+     "text": "answer",
+     "startMs": 6111,
+     "endMs": 6512,
+     "spoken": true
+    },
+    {
+     "id": "f1004ca4-8ae3-5f7c-9cf8-9553dab96945",
+     "text": "is",
+     "startMs": 6512,
+     "endMs": 6646,
+     "spoken": true
+    },
+    {
+     "id": "16bb904d-8104-565a-aef8-20ab58a81e12",
+     "text": "a",
+     "startMs": 6646,
+     "endMs": 6712,
+     "spoken": true
+    },
+    {
+     "id": "639de36b-4d43-57fc-bbe3-44094b3102d2",
+     "text": "design",
+     "startMs": 6712,
+     "endMs": 7183,
+     "spoken": true
+    },
+    {
+     "id": "31ce2ce8-eccd-5c6e-8b1d-9152598e462e",
+     "text": "called",
+     "startMs": 7183,
+     "endMs": 7638,
+     "spoken": true
+    },
+    {
+     "id": "df67cdda-a11f-5fb5-ad50-ba5e44bdaed3",
+     "text": "the",
+     "startMs": 7638,
+     "endMs": 7756,
+     "spoken": true
+    },
+    {
+     "id": "bbd23c11-8e0d-5a2a-9cce-06de0b270fad",
+     "text": "transformer",
+     "startMs": 7756,
+     "endMs": 8630,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "483a20d7-36db-5b72-adbc-24cdc58c14a6",
+   "text": "Let's look inside.",
+   "startMs": 9030,
+   "endMs": 10254,
+   "characters": [
+    {
+     "id": "ffe4c29c-fa17-54e2-bc60-5de186c27716",
+     "text": "Let's",
+     "startMs": 9030,
+     "endMs": 9398,
+     "spoken": true
+    },
+    {
+     "id": "0c3b46ac-d509-5134-ae71-e8a347a8ec0c",
+     "text": "look",
+     "startMs": 9398,
+     "endMs": 9654,
+     "spoken": true
+    },
+    {
+     "id": "03ed8e16-1344-57e5-b997-d21f097516d6",
+     "text": "inside",
+     "startMs": 9654,
+     "endMs": 10254,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "a900a639-7c5e-574f-85d5-4db336f79a05",
+   "text": "First, the text is cut into small pieces, called tokens.",
+   "startMs": 11254,
+   "endMs": 15506,
+   "characters": [
+    {
+     "id": "f688bca2-e42d-572b-ad53-6fe46f2db0b1",
+     "text": "First",
+     "startMs": 11254,
+     "endMs": 11905,
+     "spoken": true
+    },
+    {
+     "id": "279ac9f1-3e8e-5863-97d9-29ef1a63cea4",
+     "text": "the",
+     "startMs": 11905,
+     "endMs": 12035,
+     "spoken": true
+    },
+    {
+     "id": "a805fa77-57c1-5e00-9743-0f3276406b29",
+     "text": "text",
+     "startMs": 12035,
+     "endMs": 12481,
+     "spoken": true
+    },
+    {
+     "id": "65e84997-5c1b-508f-8c12-939fa518d132",
+     "text": "is",
+     "startMs": 12481,
+     "endMs": 12646,
+     "spoken": true
+    },
+    {
+     "id": "e652cb4d-4b9f-5f2d-a140-b104a30fc827",
+     "text": "cut",
+     "startMs": 12646,
+     "endMs": 12964,
+     "spoken": true
+    },
+    {
+     "id": "501041ae-1735-533b-8344-be98431f94a3",
+     "text": "into",
+     "startMs": 12964,
+     "endMs": 13253,
+     "spoken": true
+    },
+    {
+     "id": "b660ee4d-9ecd-5859-835f-709ac3444d3f",
+     "text": "small",
+     "startMs": 13253,
+     "endMs": 13642,
+     "spoken": true
+    },
+    {
+     "id": "e21881f1-f2ad-58f0-9c10-c7f3237956e5",
+     "text": "pieces",
+     "startMs": 13642,
+     "endMs": 14378,
+     "spoken": true
+    },
+    {
+     "id": "b4a94d18-6ef1-52c1-9c66-c3dd45f213de",
+     "text": "called",
+     "startMs": 14378,
+     "endMs": 14808,
+     "spoken": true
+    },
+    {
+     "id": "567c1441-3ba5-59ea-924a-08be35ba0786",
+     "text": "tokens",
+     "startMs": 14808,
+     "endMs": 15506,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "ba4f9c66-ce07-58b8-adf0-2645ddc2ce66",
+   "text": "Each token becomes a list of numbers, called a vector.",
+   "startMs": 16006,
+   "endMs": 19636,
+   "characters": [
+    {
+     "id": "76d00a9b-d156-53a8-b31a-776f724c834a",
+     "text": "Each",
+     "startMs": 16006,
+     "endMs": 16298,
+     "spoken": true
+    },
+    {
+     "id": "18c70a3c-a051-5783-8a91-9b3721dc0add",
+     "text": "token",
+     "startMs": 16298,
+     "endMs": 16783,
+     "spoken": true
+    },
+    {
+     "id": "e3cf3f09-3aa8-57de-92be-70c6eb343111",
+     "text": "becomes",
+     "startMs": 16783,
+     "endMs": 17235,
+     "spoken": true
+    },
+    {
+     "id": "42257d93-0d95-5b64-851c-f796f48ba08d",
+     "text": "a",
+     "startMs": 17235,
+     "endMs": 17309,
+     "spoken": true
+    },
+    {
+     "id": "78603f9b-898f-551f-8df9-bc88f0fe225c",
+     "text": "list",
+     "startMs": 17309,
+     "endMs": 17623,
+     "spoken": true
+    },
+    {
+     "id": "fa376ba6-6427-5fd5-8d2e-e49dd47dda55",
+     "text": "of",
+     "startMs": 17623,
+     "endMs": 17765,
+     "spoken": true
+    },
+    {
+     "id": "b1675c41-6022-5365-9a45-97c9cd78c483",
+     "text": "numbers",
+     "startMs": 17765,
+     "endMs": 18583,
+     "spoken": true
+    },
+    {
+     "id": "b67c7d0f-9ff7-57bc-b272-9c4b460278c0",
+     "text": "called",
+     "startMs": 18583,
+     "endMs": 18986,
+     "spoken": true
+    },
+    {
+     "id": "b264815d-98d9-5a41-9afa-980633057eb8",
+     "text": "a",
+     "startMs": 18986,
+     "endMs": 19060,
+     "spoken": true
+    },
+    {
+     "id": "8fb3ca33-f99b-5bc4-bc77-480fd8c8073c",
+     "text": "vector",
+     "startMs": 19060,
+     "endMs": 19636,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "45f58866-0196-578f-bbc3-2b9c223643c6",
+   "text": "Think of it as a point on a map.",
+   "startMs": 20136,
+   "endMs": 22086,
+   "characters": [
+    {
+     "id": "3a75b11b-47cd-57c4-92bc-816c85a2ee2f",
+     "text": "Think",
+     "startMs": 20136,
+     "endMs": 20523,
+     "spoken": true
+    },
+    {
+     "id": "7eaee525-2248-587d-9f7a-28589bc7b050",
+     "text": "of",
+     "startMs": 20523,
+     "endMs": 20653,
+     "spoken": true
+    },
+    {
+     "id": "daeff396-14b7-5a07-b643-02b9a808f1e8",
+     "text": "it",
+     "startMs": 20653,
+     "endMs": 20766,
+     "spoken": true
+    },
+    {
+     "id": "5097d1e7-3951-5f28-9951-bfe32769a8ca",
+     "text": "as",
+     "startMs": 20766,
+     "endMs": 20909,
+     "spoken": true
+    },
+    {
+     "id": "5c745741-165c-5b98-8cbf-3d901f51dfc8",
+     "text": "a",
+     "startMs": 20909,
+     "endMs": 20978,
+     "spoken": true
+    },
+    {
+     "id": "698912b6-1424-5a46-9355-802e62c6593f",
+     "text": "point",
+     "startMs": 20978,
+     "endMs": 21407,
+     "spoken": true
+    },
+    {
+     "id": "a94bb046-5397-5b6f-8e2b-dcfb6a7c1bd9",
+     "text": "on",
+     "startMs": 21407,
+     "endMs": 21532,
+     "spoken": true
+    },
+    {
+     "id": "3bf3fc91-a25c-5056-bacf-44c3f5196768",
+     "text": "a",
+     "startMs": 21532,
+     "endMs": 21633,
+     "spoken": true
+    },
+    {
+     "id": "2a543a35-fd11-5e11-a9e6-91a3794bca67",
+     "text": "map",
+     "startMs": 21633,
+     "endMs": 22086,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "200372c6-ac80-510a-a493-df182395e0f9",
+   "text": "Words with similar meanings sit close together.",
+   "startMs": 22436,
+   "endMs": 25295,
+   "characters": [
+    {
+     "id": "d8fa93d5-cb82-530e-b11c-0dbb7680dd0d",
+     "text": "Words",
+     "startMs": 22436,
+     "endMs": 22853,
+     "spoken": true
+    },
+    {
+     "id": "4b5251fc-5b09-539b-a854-d9d05ba1d039",
+     "text": "with",
+     "startMs": 22853,
+     "endMs": 23057,
+     "spoken": true
+    },
+    {
+     "id": "944f8cbb-c4b9-57b1-abbd-60daabe08ecf",
+     "text": "similar",
+     "startMs": 23057,
+     "endMs": 23488,
+     "spoken": true
+    },
+    {
+     "id": "00355d46-f754-5b0f-9b1a-22c67a4fdd7e",
+     "text": "meanings",
+     "startMs": 23488,
+     "endMs": 23942,
+     "spoken": true
+    },
+    {
+     "id": "d56266e2-3e4b-5699-9db9-fff29feec448",
+     "text": "sit",
+     "startMs": 23942,
+     "endMs": 24262,
+     "spoken": true
+    },
+    {
+     "id": "18830786-50c0-5048-999e-d3d38b8dfb1c",
+     "text": "close",
+     "startMs": 24262,
+     "endMs": 24686,
+     "spoken": true
+    },
+    {
+     "id": "cbe3f74a-44a8-58ec-9414-299d9b239024",
+     "text": "together",
+     "startMs": 24686,
+     "endMs": 25295,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "91a41ef3-74d6-52d1-a12e-592ba0132b8f",
+   "text": "The model also records each token's position, so word order counts.",
+   "startMs": 25795,
+   "endMs": 30388,
+   "characters": [
+    {
+     "id": "ffdfb85c-b614-5abd-ab2c-ad3709bbd381",
+     "text": "The",
+     "startMs": 25795,
+     "endMs": 25911,
+     "spoken": true
+    },
+    {
+     "id": "d0411f7c-b5ab-5049-a9a8-ce4a8482042f",
+     "text": "model",
+     "startMs": 25911,
+     "endMs": 26273,
+     "spoken": true
+    },
+    {
+     "id": "6ecedd9e-52fb-5608-9f6c-375e3733f29f",
+     "text": "also",
+     "startMs": 26273,
+     "endMs": 26685,
+     "spoken": true
+    },
+    {
+     "id": "437c2127-4b56-54fa-93d3-1c481f247959",
+     "text": "records",
+     "startMs": 26685,
+     "endMs": 27193,
+     "spoken": true
+    },
+    {
+     "id": "1c344f97-10ce-5637-878e-e963f447e29a",
+     "text": "each",
+     "startMs": 27193,
+     "endMs": 27477,
+     "spoken": true
+    },
+    {
+     "id": "07263298-486e-5bd4-ac91-9d3fe5798cda",
+     "text": "token's",
+     "startMs": 27477,
+     "endMs": 28043,
+     "spoken": true
+    },
+    {
+     "id": "1f67a5ae-b955-5325-b9b6-061f80c256d0",
+     "text": "position",
+     "startMs": 28043,
+     "endMs": 28880,
+     "spoken": true
+    },
+    {
+     "id": "7f902e50-0ac3-5f0e-9c05-6cc436051339",
+     "text": "so",
+     "startMs": 28880,
+     "endMs": 29109,
+     "spoken": true
+    },
+    {
+     "id": "fd64d2a9-aad4-577e-b4d8-30bc42990d31",
+     "text": "word",
+     "startMs": 29109,
+     "endMs": 29424,
+     "spoken": true
+    },
+    {
+     "id": "79c3fa0c-9203-51c2-afba-0063d7533dff",
+     "text": "order",
+     "startMs": 29424,
+     "endMs": 29748,
+     "spoken": true
+    },
+    {
+     "id": "440c5212-78f8-5e7b-824a-c466b7ac1f00",
+     "text": "counts",
+     "startMs": 29748,
+     "endMs": 30388,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "49f18200-3b2e-5b9e-98f7-15792c981393",
+   "text": "Now for the big idea: attention.",
+   "startMs": 31388,
+   "endMs": 33702,
+   "characters": [
+    {
+     "id": "fb3bce78-7e4a-5b3c-a5aa-e22fe33890ba",
+     "text": "Now",
+     "startMs": 31388,
+     "endMs": 31631,
+     "spoken": true
+    },
+    {
+     "id": "c9785395-a0ac-5723-91ee-10f13d1ccc41",
+     "text": "for",
+     "startMs": 31631,
+     "endMs": 31776,
+     "spoken": true
+    },
+    {
+     "id": "da38381c-34a7-5ad9-98a9-1c350019ee77",
+     "text": "the",
+     "startMs": 31776,
+     "endMs": 31921,
+     "spoken": true
+    },
+    {
+     "id": "2df9aa48-c6e5-5913-844b-c815d1420011",
+     "text": "big",
+     "startMs": 31921,
+     "endMs": 32196,
+     "spoken": true
+    },
+    {
+     "id": "fdeade2e-9682-5caa-afe0-ea5d96133760",
+     "text": "idea",
+     "startMs": 32196,
+     "endMs": 33018,
+     "spoken": true
+    },
+    {
+     "id": "6f166ac7-e3c4-5135-b319-d2f0b24add72",
+     "text": "attention",
+     "startMs": 33018,
+     "endMs": 33702,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "7233d4f1-75d1-54d3-a2b2-06a2044679df",
+   "text": "The cat saw a mouse and chased it.",
+   "startMs": 34302,
+   "endMs": 36486,
+   "characters": [
+    {
+     "id": "3900c34f-24f7-51d6-9dd8-f431627ffb06",
+     "text": "The",
+     "startMs": 34302,
+     "endMs": 34417,
+     "spoken": true
+    },
+    {
+     "id": "fa0684da-d474-59ec-838a-12eeaf63e8b1",
+     "text": "cat",
+     "startMs": 34417,
+     "endMs": 34777,
+     "spoken": true
+    },
+    {
+     "id": "0b001b3f-92ca-5c93-b7d3-5b8f72d62b6d",
+     "text": "saw",
+     "startMs": 34777,
+     "endMs": 35026,
+     "spoken": true
+    },
+    {
+     "id": "4e82a5d1-4d80-5f3e-97ec-7d66be969a46",
+     "text": "a",
+     "startMs": 35026,
+     "endMs": 35099,
+     "spoken": true
+    },
+    {
+     "id": "78f9f952-2335-568d-8547-6927940fda3e",
+     "text": "mouse",
+     "startMs": 35099,
+     "endMs": 35593,
+     "spoken": true
+    },
+    {
+     "id": "e10d8d6a-ce45-51a0-bc5c-943c6896add0",
+     "text": "and",
+     "startMs": 35593,
+     "endMs": 35805,
+     "spoken": true
+    },
+    {
+     "id": "877dea92-5e3b-563e-8b35-0e8007c9bb0b",
+     "text": "chased",
+     "startMs": 35805,
+     "endMs": 36294,
+     "spoken": true
+    },
+    {
+     "id": "9dcb7a6b-c0d8-5771-b736-2b5e143ca79e",
+     "text": "it",
+     "startMs": 36294,
+     "endMs": 36486,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "77ce261f-f339-53e3-90a4-ead5e7b35923",
+   "text": "What does the last word point to?",
+   "startMs": 37086,
+   "endMs": 39183,
+   "characters": [
+    {
+     "id": "bd48b30e-a04d-52e2-be82-5a4deabca5a1",
+     "text": "What",
+     "startMs": 37086,
+     "endMs": 37340,
+     "spoken": true
+    },
+    {
+     "id": "6e15493a-0ea2-535e-a46e-c133484a559d",
+     "text": "does",
+     "startMs": 37340,
+     "endMs": 37626,
+     "spoken": true
+    },
+    {
+     "id": "aa6dd5d9-9e11-5501-a089-87354667fb04",
+     "text": "the",
+     "startMs": 37626,
+     "endMs": 37750,
+     "spoken": true
+    },
+    {
+     "id": "02e04648-5c9f-5216-9533-8d84fb7be370",
+     "text": "last",
+     "startMs": 37750,
+     "endMs": 38107,
+     "spoken": true
+    },
+    {
+     "id": "7930dc97-4669-55f9-a47b-f5600bc017a6",
+     "text": "word",
+     "startMs": 38107,
+     "endMs": 38429,
+     "spoken": true
+    },
+    {
+     "id": "890fdb52-48d3-5dfa-a442-f1a21c32e0e1",
+     "text": "point",
+     "startMs": 38429,
+     "endMs": 38949,
+     "spoken": true
+    },
+    {
+     "id": "b20d4373-8e17-57ca-8f69-2cb9d2593b5a",
+     "text": "to",
+     "startMs": 38949,
+     "endMs": 39183,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "9276f3cd-6af6-504f-927e-97a82ac8b553",
+   "text": "Attention lets each word look back, and decide which words matter.",
+   "startMs": 40083,
+   "endMs": 44518,
+   "characters": [
+    {
+     "id": "276f4010-fb6b-5dd8-aca9-fa02892df21e",
+     "text": "Attention",
+     "startMs": 40083,
+     "endMs": 40665,
+     "spoken": true
+    },
+    {
+     "id": "f6c0f9b4-77dc-511b-a561-9b2543705e99",
+     "text": "lets",
+     "startMs": 40665,
+     "endMs": 41023,
+     "spoken": true
+    },
+    {
+     "id": "80b2513b-0828-57a7-8c55-6e986fffbb8c",
+     "text": "each",
+     "startMs": 41023,
+     "endMs": 41312,
+     "spoken": true
+    },
+    {
+     "id": "f7390a5c-5ff6-525a-8ff9-c8e4ff9d3e17",
+     "text": "word",
+     "startMs": 41312,
+     "endMs": 41626,
+     "spoken": true
+    },
+    {
+     "id": "83ffd018-8b35-5859-9277-98a583f28a4f",
+     "text": "look",
+     "startMs": 41626,
+     "endMs": 41889,
+     "spoken": true
+    },
+    {
+     "id": "4f81b89f-0bf7-5df9-905b-98273f7da00b",
+     "text": "back",
+     "startMs": 41889,
+     "endMs": 42488,
+     "spoken": true
+    },
+    {
+     "id": "73c69326-13f6-5f17-bb60-e3eb97664e91",
+     "text": "and",
+     "startMs": 42488,
+     "endMs": 42677,
+     "spoken": true
+    },
+    {
+     "id": "b6241cb0-c236-58bb-8945-8d72c7e48e8c",
+     "text": "decide",
+     "startMs": 42677,
+     "endMs": 43321,
+     "spoken": true
+    },
+    {
+     "id": "193475c8-ca17-565a-8eb9-7a68957cc7f7",
+     "text": "which",
+     "startMs": 43321,
+     "endMs": 43632,
+     "spoken": true
+    },
+    {
+     "id": "24be3eab-05e4-56aa-b413-a772a40d9e8d",
+     "text": "words",
+     "startMs": 43632,
+     "endMs": 44050,
+     "spoken": true
+    },
+    {
+     "id": "eedb5a72-6b90-5a7c-bc10-4939e78cbf2e",
+     "text": "matter",
+     "startMs": 44050,
+     "endMs": 44518,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "e2c4c4dc-d792-5a17-9e1e-86f59dd57809",
+   "text": "Here, the strongest link goes to mouse.",
+   "startMs": 45018,
+   "endMs": 47630,
+   "characters": [
+    {
+     "id": "215d87bf-230f-5fc5-a6e4-b0d2fcfc9078",
+     "text": "Here",
+     "startMs": 45018,
+     "endMs": 45649,
+     "spoken": true
+    },
+    {
+     "id": "bf1e4bfc-e37e-5641-99df-406772e6b9be",
+     "text": "the",
+     "startMs": 45649,
+     "endMs": 45779,
+     "spoken": true
+    },
+    {
+     "id": "7222cc5f-26a3-5713-a142-2e125fc35ff9",
+     "text": "strongest",
+     "startMs": 45779,
+     "endMs": 46475,
+     "spoken": true
+    },
+    {
+     "id": "28e71e80-99ed-5c27-935b-8266b70ad187",
+     "text": "link",
+     "startMs": 46475,
+     "endMs": 46790,
+     "spoken": true
+    },
+    {
+     "id": "abc396d9-8cbf-5749-90fa-43aff92aa007",
+     "text": "goes",
+     "startMs": 46790,
+     "endMs": 47018,
+     "spoken": true
+    },
+    {
+     "id": "9ddfdffc-93d3-525f-9a8b-c80a8d377173",
+     "text": "to",
+     "startMs": 47018,
+     "endMs": 47170,
+     "spoken": true
+    },
+    {
+     "id": "323f876c-c97f-584e-9ec6-4d82ad3c962c",
+     "text": "mouse",
+     "startMs": 47170,
+     "endMs": 47630,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "12f40f24-5840-5ae6-9297-5c5192434981",
+   "text": "To do this, every token makes three new vectors.",
+   "startMs": 49330,
+   "endMs": 52580,
+   "characters": [
+    {
+     "id": "288b62a3-6c23-553f-9184-287fcbc4b6ba",
+     "text": "To",
+     "startMs": 49330,
+     "endMs": 49435,
+     "spoken": true
+    },
+    {
+     "id": "4308fb4c-c3b7-59a9-ba0e-50969725c853",
+     "text": "do",
+     "startMs": 49435,
+     "endMs": 49663,
+     "spoken": true
+    },
+    {
+     "id": "cc545b61-594a-5ee4-975e-2c7dba34b61c",
+     "text": "this",
+     "startMs": 49663,
+     "endMs": 50260,
+     "spoken": true
+    },
+    {
+     "id": "545a04df-a7a2-5a7a-b3ab-8b68bbc5165a",
+     "text": "every",
+     "startMs": 50260,
+     "endMs": 50615,
+     "spoken": true
+    },
+    {
+     "id": "54e323b0-c23f-5a94-b250-9f42a30a6acd",
+     "text": "token",
+     "startMs": 50615,
+     "endMs": 51080,
+     "spoken": true
+    },
+    {
+     "id": "c67e560e-69f1-5a1c-9dc4-0160bd69cfe2",
+     "text": "makes",
+     "startMs": 51080,
+     "endMs": 51421,
+     "spoken": true
+    },
+    {
+     "id": "f5dfc2b5-f794-5ab5-8995-dcfadd99744f",
+     "text": "three",
+     "startMs": 51421,
+     "endMs": 51689,
+     "spoken": true
+    },
+    {
+     "id": "5882196f-ccff-563f-a654-ea3f24db5be0",
+     "text": "new",
+     "startMs": 51689,
+     "endMs": 51909,
+     "spoken": true
+    },
+    {
+     "id": "ca7dd257-8c4b-5ec1-953c-47f7fb87274d",
+     "text": "vectors",
+     "startMs": 51909,
+     "endMs": 52580,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "bb02bad7-0c5d-537c-ae07-9482337dee32",
+   "text": "The query asks: what am I looking for?",
+   "startMs": 53030,
+   "endMs": 55573,
+   "characters": [
+    {
+     "id": "ebb7a5c1-3d9a-5418-a0f2-b780b935e6c9",
+     "text": "The",
+     "startMs": 53030,
+     "endMs": 53145,
+     "spoken": true
+    },
+    {
+     "id": "275a5940-2e41-525e-8ba0-d17aa4f4605e",
+     "text": "query",
+     "startMs": 53145,
+     "endMs": 53577,
+     "spoken": true
+    },
+    {
+     "id": "9428436f-0ef3-5061-87a3-6c70d42a26f4",
+     "text": "asks",
+     "startMs": 53577,
+     "endMs": 54373,
+     "spoken": true
+    },
+    {
+     "id": "9900d5cd-d155-5f66-8395-172521dfb8ac",
+     "text": "what",
+     "startMs": 54373,
+     "endMs": 54615,
+     "spoken": true
+    },
+    {
+     "id": "625ed793-372e-5e7b-9cf5-f3bb992f5ddd",
+     "text": "am",
+     "startMs": 54615,
+     "endMs": 54699,
+     "spoken": true
+    },
+    {
+     "id": "10d7ff68-2532-57f7-bf20-d262882259f1",
+     "text": "I",
+     "startMs": 54699,
+     "endMs": 54832,
+     "spoken": true
+    },
+    {
+     "id": "9db59562-4524-5ab2-bef2-550453e99c6b",
+     "text": "looking",
+     "startMs": 54832,
+     "endMs": 55308,
+     "spoken": true
+    },
+    {
+     "id": "dec3e197-9972-5dc7-b68e-2ccc72117692",
+     "text": "for",
+     "startMs": 55308,
+     "endMs": 55573,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "6f85ca5c-a829-5c66-8f3d-cfed35d3bbcf",
+   "text": "The key answers: this is what I contain.",
+   "startMs": 55973,
+   "endMs": 58561,
+   "characters": [
+    {
+     "id": "0045deed-165a-50f3-9720-f93645facabd",
+     "text": "The",
+     "startMs": 55973,
+     "endMs": 56090,
+     "spoken": true
+    },
+    {
+     "id": "5a0d78c5-3061-59c0-8867-635dd5a854c2",
+     "text": "key",
+     "startMs": 56090,
+     "endMs": 56314,
+     "spoken": true
+    },
+    {
+     "id": "12e7cafb-921b-54b0-ae6d-60f48c3f34f9",
+     "text": "answers",
+     "startMs": 56314,
+     "endMs": 57206,
+     "spoken": true
+    },
+    {
+     "id": "47bbac0c-8fc3-529d-89f7-946dbc1a430d",
+     "text": "this",
+     "startMs": 57206,
+     "endMs": 57419,
+     "spoken": true
+    },
+    {
+     "id": "a622defa-6d38-5795-a814-b46bdfa67c64",
+     "text": "is",
+     "startMs": 57419,
+     "endMs": 57570,
+     "spoken": true
+    },
+    {
+     "id": "e1cdb573-0cf8-552f-8af8-d704feac37a0",
+     "text": "what",
+     "startMs": 57570,
+     "endMs": 57779,
+     "spoken": true
+    },
+    {
+     "id": "72936cdb-60cd-5aa2-b919-11db818f5ca9",
+     "text": "I",
+     "startMs": 57779,
+     "endMs": 57861,
+     "spoken": true
+    },
+    {
+     "id": "39bfffa6-d3e0-5142-bc7b-a70bb134d403",
+     "text": "contain",
+     "startMs": 57861,
+     "endMs": 58561,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "1fd34ebe-f3bb-5aaf-95ac-ca450226fa24",
+   "text": "The value holds the information to pass on.",
+   "startMs": 58961,
+   "endMs": 61749,
+   "characters": [
+    {
+     "id": "2dd1ef26-4634-52af-b851-850d0b5b4e94",
+     "text": "The",
+     "startMs": 58961,
+     "endMs": 59077,
+     "spoken": true
+    },
+    {
+     "id": "12e82b9a-b769-5f5e-8d03-ee88d773d4a0",
+     "text": "value",
+     "startMs": 59077,
+     "endMs": 59496,
+     "spoken": true
+    },
+    {
+     "id": "f87384c5-6f5c-57d1-bc49-a5fafe593849",
+     "text": "holds",
+     "startMs": 59496,
+     "endMs": 60006,
+     "spoken": true
+    },
+    {
+     "id": "6c147080-28d4-556d-9169-de06b4af2ad5",
+     "text": "the",
+     "startMs": 60006,
+     "endMs": 60132,
+     "spoken": true
+    },
+    {
+     "id": "44f6089f-3952-5283-8571-1ffc786206f8",
+     "text": "information",
+     "startMs": 60132,
+     "endMs": 60875,
+     "spoken": true
+    },
+    {
+     "id": "cca77857-e221-5c80-a878-07942f101261",
+     "text": "to",
+     "startMs": 60875,
+     "endMs": 61023,
+     "spoken": true
+    },
+    {
+     "id": "9c2495e3-bbec-50eb-a0f4-293172bdc573",
+     "text": "pass",
+     "startMs": 61023,
+     "endMs": 61345,
+     "spoken": true
+    },
+    {
+     "id": "d31ec990-4394-54c1-b04b-60b380fcbed9",
+     "text": "on",
+     "startMs": 61345,
+     "endMs": 61749,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "2dfd8034-8565-5f7f-9f69-88667e66197a",
+   "text": "The better a query matches a key, the more of that value gets through.",
+   "startMs": 62249,
+   "endMs": 66314,
+   "characters": [
+    {
+     "id": "2724e7ef-4196-5b8d-9b8a-56e199c0ff11",
+     "text": "The",
+     "startMs": 62249,
+     "endMs": 62361,
+     "spoken": true
+    },
+    {
+     "id": "95d82c74-3c87-5182-b372-8fad8d6c2c0e",
+     "text": "better",
+     "startMs": 62361,
+     "endMs": 62715,
+     "spoken": true
+    },
+    {
+     "id": "8e17860c-4736-5323-858a-1abe19e9e3ef",
+     "text": "a",
+     "startMs": 62715,
+     "endMs": 62782,
+     "spoken": true
+    },
+    {
+     "id": "17c450f6-6f4e-5e81-bf56-919aa6eecdf9",
+     "text": "query",
+     "startMs": 62782,
+     "endMs": 63232,
+     "spoken": true
+    },
+    {
+     "id": "83efcac5-8b50-5b40-b093-d0c7fe230ea1",
+     "text": "matches",
+     "startMs": 63232,
+     "endMs": 63664,
+     "spoken": true
+    },
+    {
+     "id": "a7197af2-3eee-5613-9397-cbb91e31b83e",
+     "text": "a",
+     "startMs": 63664,
+     "endMs": 63731,
+     "spoken": true
+    },
+    {
+     "id": "426c208d-bf38-5712-888c-1cdb32d0ed2b",
+     "text": "key",
+     "startMs": 63731,
+     "endMs": 64300,
+     "spoken": true
+    },
+    {
+     "id": "313a90a2-dff5-5fa1-9dc9-a4374ab92271",
+     "text": "the",
+     "startMs": 64300,
+     "endMs": 64430,
+     "spoken": true
+    },
+    {
+     "id": "3c311b7b-91a9-5a80-8689-d4b17dcf54fe",
+     "text": "more",
+     "startMs": 64430,
+     "endMs": 64696,
+     "spoken": true
+    },
+    {
+     "id": "4357fc04-88d4-56c5-9900-1a26a71ae732",
+     "text": "of",
+     "startMs": 64696,
+     "endMs": 64849,
+     "spoken": true
+    },
+    {
+     "id": "a9d70ce6-0719-57d9-8aed-add8946b353f",
+     "text": "that",
+     "startMs": 64849,
+     "endMs": 65104,
+     "spoken": true
+    },
+    {
+     "id": "357a1839-78c9-5b09-b998-f1b98f5eccb6",
+     "text": "value",
+     "startMs": 65104,
+     "endMs": 65526,
+     "spoken": true
+    },
+    {
+     "id": "8151852a-0c0c-52db-9fbc-f49f5071f333",
+     "text": "gets",
+     "startMs": 65526,
+     "endMs": 65908,
+     "spoken": true
+    },
+    {
+     "id": "32fbabda-aa58-5c01-812a-5d16804098ed",
+     "text": "through",
+     "startMs": 65908,
+     "endMs": 66314,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "69c39bff-bfb9-5b5d-bc9c-cedc9ca87c7d",
+   "text": "The matches become percentages, and they always add up to one hundred.",
+   "startMs": 67314,
+   "endMs": 71723,
+   "characters": [
+    {
+     "id": "3ef4f488-3f5a-54ba-9eba-d05f1f6a3aaf",
+     "text": "The",
+     "startMs": 67314,
+     "endMs": 67429,
+     "spoken": true
+    },
+    {
+     "id": "d27fc088-19f5-592a-b110-49a522fd4e84",
+     "text": "matches",
+     "startMs": 67429,
+     "endMs": 67890,
+     "spoken": true
+    },
+    {
+     "id": "cf1cb58e-1225-5f64-a443-aed716df1f1d",
+     "text": "become",
+     "startMs": 67890,
+     "endMs": 68286,
+     "spoken": true
+    },
+    {
+     "id": "db3c48a8-6625-5dcd-8796-e190498ad92f",
+     "text": "percentages",
+     "startMs": 68286,
+     "endMs": 69396,
+     "spoken": true
+    },
+    {
+     "id": "28f79a32-577c-516b-899e-2ccc4fd4e599",
+     "text": "and",
+     "startMs": 69396,
+     "endMs": 69604,
+     "spoken": true
+    },
+    {
+     "id": "1c46667f-8636-55c2-8ff7-136bd2e1d682",
+     "text": "they",
+     "startMs": 69604,
+     "endMs": 69745,
+     "spoken": true
+    },
+    {
+     "id": "bc24a076-0239-5f61-add0-9a901c2131a5",
+     "text": "always",
+     "startMs": 69745,
+     "endMs": 70206,
+     "spoken": true
+    },
+    {
+     "id": "397f02e4-c3f3-58ec-a414-e198d0375c7c",
+     "text": "add",
+     "startMs": 70206,
+     "endMs": 70436,
+     "spoken": true
+    },
+    {
+     "id": "bf490a78-c005-5e7c-aef5-9bb06cce671f",
+     "text": "up",
+     "startMs": 70436,
+     "endMs": 70660,
+     "spoken": true
+    },
+    {
+     "id": "09a387f0-1801-5d07-bf25-f478c4cc5fb1",
+     "text": "to",
+     "startMs": 70660,
+     "endMs": 70818,
+     "spoken": true
+    },
+    {
+     "id": "41182c1b-3b0b-55f0-a036-3a358dfa3396",
+     "text": "one",
+     "startMs": 70818,
+     "endMs": 71118,
+     "spoken": true
+    },
+    {
+     "id": "e0679c9b-ebc3-5b63-9f93-b9c2f6cc41f7",
+     "text": "hundred",
+     "startMs": 71118,
+     "endMs": 71723,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "0d9e8512-83ae-5568-bc8d-92e423048685",
+   "text": "The model runs many of these searches at once.",
+   "startMs": 72323,
+   "endMs": 74930,
+   "characters": [
+    {
+     "id": "2dd355a7-b738-592f-8e8f-aadd37071a2c",
+     "text": "The",
+     "startMs": 72323,
+     "endMs": 72438,
+     "spoken": true
+    },
+    {
+     "id": "7efb7650-949a-5bfc-be58-ad14f76db455",
+     "text": "model",
+     "startMs": 72438,
+     "endMs": 72796,
+     "spoken": true
+    },
+    {
+     "id": "c194f194-feec-53ea-8bc1-483f2388517e",
+     "text": "runs",
+     "startMs": 72796,
+     "endMs": 73149,
+     "spoken": true
+    },
+    {
+     "id": "d73f10b8-196b-5ab7-8f00-02e499e44011",
+     "text": "many",
+     "startMs": 73149,
+     "endMs": 73411,
+     "spoken": true
+    },
+    {
+     "id": "6b6985ea-6f14-5c3d-911d-adae1eb44623",
+     "text": "of",
+     "startMs": 73411,
+     "endMs": 73542,
+     "spoken": true
+    },
+    {
+     "id": "650c34ea-6df8-59e6-94e1-a92d4cbf122f",
+     "text": "these",
+     "startMs": 73542,
+     "endMs": 73765,
+     "spoken": true
+    },
+    {
+     "id": "3041af2c-bd37-5efc-96b2-63c2b8570277",
+     "text": "searches",
+     "startMs": 73765,
+     "endMs": 74244,
+     "spoken": true
+    },
+    {
+     "id": "84072027-022b-5fee-abcb-f004aeb9d739",
+     "text": "at",
+     "startMs": 74244,
+     "endMs": 74472,
+     "spoken": true
+    },
+    {
+     "id": "f43db2d4-0993-5b26-bea5-4eedd8aa7e89",
+     "text": "once",
+     "startMs": 74472,
+     "endMs": 74930,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "04c3c349-5fd4-54ec-bd9d-62fac4f404e8",
+   "text": "Each one is called a head.",
+   "startMs": 75280,
+   "endMs": 76871,
+   "characters": [
+    {
+     "id": "212492c1-e828-5662-9832-0e3c9ea3e49c",
+     "text": "Each",
+     "startMs": 75280,
+     "endMs": 75572,
+     "spoken": true
+    },
+    {
+     "id": "18d58226-b854-507d-91e1-c5e2114a2339",
+     "text": "one",
+     "startMs": 75572,
+     "endMs": 75770,
+     "spoken": true
+    },
+    {
+     "id": "46639efd-3a40-596a-af01-c78666b5106d",
+     "text": "is",
+     "startMs": 75770,
+     "endMs": 75964,
+     "spoken": true
+    },
+    {
+     "id": "e8fe4509-5227-51d7-8d9b-2ecc5f69437e",
+     "text": "called",
+     "startMs": 75964,
+     "endMs": 76366,
+     "spoken": true
+    },
+    {
+     "id": "3873ce05-efb5-5a9f-bf51-17a607a2122d",
+     "text": "a",
+     "startMs": 76366,
+     "endMs": 76433,
+     "spoken": true
+    },
+    {
+     "id": "82cfdb51-9077-5bb1-a544-18f8e33c2043",
+     "text": "head",
+     "startMs": 76433,
+     "endMs": 76871,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "5a1ff2a7-2d12-552b-907a-e379e212f554",
+   "text": "One may follow grammar, while another follows meaning.",
+   "startMs": 77271,
+   "endMs": 80434,
+   "characters": [
+    {
+     "id": "823d4c83-7409-5ab8-8bc3-77ac5d8cfe00",
+     "text": "One",
+     "startMs": 77271,
+     "endMs": 77551,
+     "spoken": true
+    },
+    {
+     "id": "42fd7cfb-035b-5b7c-ab37-52014795be69",
+     "text": "may",
+     "startMs": 77551,
+     "endMs": 77761,
+     "spoken": true
+    },
+    {
+     "id": "8b437b97-c867-5e02-a882-4463ddca3d54",
+     "text": "follow",
+     "startMs": 77761,
+     "endMs": 78149,
+     "spoken": true
+    },
+    {
+     "id": "6d721f4c-7615-5fab-9ed3-dc2f2e11455a",
+     "text": "grammar",
+     "startMs": 78149,
+     "endMs": 78826,
+     "spoken": true
+    },
+    {
+     "id": "00e3530e-4c49-5fa5-a6bf-8ebed722171b",
+     "text": "while",
+     "startMs": 78826,
+     "endMs": 79105,
+     "spoken": true
+    },
+    {
+     "id": "54c418ba-ac2f-5eff-9238-05c1265359b5",
+     "text": "another",
+     "startMs": 79105,
+     "endMs": 79495,
+     "spoken": true
+    },
+    {
+     "id": "c9006b7f-8ef8-5ace-8f6a-10578b923249",
+     "text": "follows",
+     "startMs": 79495,
+     "endMs": 79964,
+     "spoken": true
+    },
+    {
+     "id": "11e3d055-f19e-5798-8d15-f50eb8e24673",
+     "text": "meaning",
+     "startMs": 79964,
+     "endMs": 80434,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "d4ceda4a-0233-5807-a276-6c91637dcbf3",
+   "text": "Next, a small neural network works on each token.",
+   "startMs": 81434,
+   "endMs": 84869,
+   "characters": [
+    {
+     "id": "cf5b6aba-76a3-5382-be45-c5ca234725dc",
+     "text": "Next",
+     "startMs": 81434,
+     "endMs": 82147,
+     "spoken": true
+    },
+    {
+     "id": "0fb304ef-de7c-53f4-9657-997afd377021",
+     "text": "a",
+     "startMs": 82147,
+     "endMs": 82220,
+     "spoken": true
+    },
+    {
+     "id": "823ce738-70ed-521c-97f6-b7b9127d806a",
+     "text": "small",
+     "startMs": 82220,
+     "endMs": 82602,
+     "spoken": true
+    },
+    {
+     "id": "92d77566-fdb6-5567-9f50-1b46bc276314",
+     "text": "neural",
+     "startMs": 82602,
+     "endMs": 82929,
+     "spoken": true
+    },
+    {
+     "id": "36dbba46-9fa6-59a0-b556-dc581da33aca",
+     "text": "network",
+     "startMs": 82929,
+     "endMs": 83459,
+     "spoken": true
+    },
+    {
+     "id": "e1c3edc8-36d0-5279-a687-85c67fe413d2",
+     "text": "works",
+     "startMs": 83459,
+     "endMs": 83845,
+     "spoken": true
+    },
+    {
+     "id": "7aa4b668-a197-5e54-938b-46fd447a44da",
+     "text": "on",
+     "startMs": 83845,
+     "endMs": 83976,
+     "spoken": true
+    },
+    {
+     "id": "32e891d7-39f7-535e-ae0c-31227f0b1dfa",
+     "text": "each",
+     "startMs": 83976,
+     "endMs": 84299,
+     "spoken": true
+    },
+    {
+     "id": "01bd8c1b-adcb-5885-8424-a2e8f027c391",
+     "text": "token",
+     "startMs": 84299,
+     "endMs": 84869,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "2e408c00-0872-5a3f-81ef-9a43b41b61e4",
+   "text": "Attention plus this network makes one block.",
+   "startMs": 85269,
+   "endMs": 88050,
+   "characters": [
+    {
+     "id": "f1013f76-5ece-5b81-bdca-0527833e807e",
+     "text": "Attention",
+     "startMs": 85269,
+     "endMs": 85859,
+     "spoken": true
+    },
+    {
+     "id": "3731abf8-2551-5f0e-9fec-16f36c2df270",
+     "text": "plus",
+     "startMs": 85859,
+     "endMs": 86202,
+     "spoken": true
+    },
+    {
+     "id": "16bf7185-d9ae-5feb-a383-b11ec48f67bc",
+     "text": "this",
+     "startMs": 86202,
+     "endMs": 86430,
+     "spoken": true
+    },
+    {
+     "id": "2316a279-a12e-5e65-acd5-afa17921b1e8",
+     "text": "network",
+     "startMs": 86430,
+     "endMs": 86947,
+     "spoken": true
+    },
+    {
+     "id": "4a48be70-7c72-5090-a1ad-c3015c98dff5",
+     "text": "makes",
+     "startMs": 86947,
+     "endMs": 87297,
+     "spoken": true
+    },
+    {
+     "id": "2dcd67e3-3b65-522f-8e63-f381c81b7c69",
+     "text": "one",
+     "startMs": 87297,
+     "endMs": 87608,
+     "spoken": true
+    },
+    {
+     "id": "1adef8a9-a6fc-54b0-8660-d5327b8d9332",
+     "text": "block",
+     "startMs": 87608,
+     "endMs": 88050,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "873c6db7-c921-5f44-9bb2-96611eb14fb5",
+   "text": "Stack dozens of blocks, and simple links build up into rich patterns.",
+   "startMs": 88550,
+   "endMs": 93121,
+   "characters": [
+    {
+     "id": "12d5c445-c99f-53cd-8bae-db5cc2fc870c",
+     "text": "Stack",
+     "startMs": 88550,
+     "endMs": 88925,
+     "spoken": true
+    },
+    {
+     "id": "61ce9470-8b9f-571c-8612-68a4d281de49",
+     "text": "dozens",
+     "startMs": 88925,
+     "endMs": 89356,
+     "spoken": true
+    },
+    {
+     "id": "45dd1715-df2a-5d22-b016-cbdbf0489a84",
+     "text": "of",
+     "startMs": 89356,
+     "endMs": 89501,
+     "spoken": true
+    },
+    {
+     "id": "404df12f-699c-5609-8b43-f558b4d35840",
+     "text": "blocks",
+     "startMs": 89501,
+     "endMs": 90230,
+     "spoken": true
+    },
+    {
+     "id": "d82b78cc-44a3-5dc3-8481-60ee1327acbc",
+     "text": "and",
+     "startMs": 90230,
+     "endMs": 90447,
+     "spoken": true
+    },
+    {
+     "id": "cd08d8d8-ee00-5368-aef5-b177cbb2f603",
+     "text": "simple",
+     "startMs": 90447,
+     "endMs": 90897,
+     "spoken": true
+    },
+    {
+     "id": "5b153e2a-9d4f-5dc1-a242-e6ed146e12e0",
+     "text": "links",
+     "startMs": 90897,
+     "endMs": 91322,
+     "spoken": true
+    },
+    {
+     "id": "16b57250-23b6-5b57-9e46-ad83a25dc652",
+     "text": "build",
+     "startMs": 91322,
+     "endMs": 91670,
+     "spoken": true
+    },
+    {
+     "id": "0208ad05-8ba9-5440-8cfe-2134b3e335d4",
+     "text": "up",
+     "startMs": 91670,
+     "endMs": 91838,
+     "spoken": true
+    },
+    {
+     "id": "d69d9dab-f865-54db-9ce3-b639007bcce2",
+     "text": "into",
+     "startMs": 91838,
+     "endMs": 92131,
+     "spoken": true
+    },
+    {
+     "id": "9941adb0-62b7-50ed-a190-48e51c06f091",
+     "text": "rich",
+     "startMs": 92131,
+     "endMs": 92435,
+     "spoken": true
+    },
+    {
+     "id": "22588c46-98ee-5dd4-bef6-d1f905ab8d08",
+     "text": "patterns",
+     "startMs": 92435,
+     "endMs": 93121,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "09959df8-bdfc-56e4-bb56-170eb8128389",
+   "text": "Finally, the model scores every possible next token.",
+   "startMs": 94121,
+   "endMs": 97691,
+   "characters": [
+    {
+     "id": "6fe2e030-796c-50da-8446-14d5d3dcffe5",
+     "text": "Finally",
+     "startMs": 94121,
+     "endMs": 94848,
+     "spoken": true
+    },
+    {
+     "id": "c526cb87-f80a-593c-865f-7bba620d2750",
+     "text": "the",
+     "startMs": 94848,
+     "endMs": 94978,
+     "spoken": true
+    },
+    {
+     "id": "31f77e18-1f89-51c7-904c-3e137f77cf5a",
+     "text": "model",
+     "startMs": 94978,
+     "endMs": 95335,
+     "spoken": true
+    },
+    {
+     "id": "23255f6d-a30c-57a2-b42e-04e44d8c4689",
+     "text": "scores",
+     "startMs": 95335,
+     "endMs": 95768,
+     "spoken": true
+    },
+    {
+     "id": "fab68b0f-df90-5b05-8bb5-59414c0717f6",
+     "text": "every",
+     "startMs": 95768,
+     "endMs": 96130,
+     "spoken": true
+    },
+    {
+     "id": "4cadde71-a1c9-520d-9f9c-d5e60fd1843e",
+     "text": "possible",
+     "startMs": 96130,
+     "endMs": 96696,
+     "spoken": true
+    },
+    {
+     "id": "900b54f3-9239-5d06-a065-2e366cef01e9",
+     "text": "next",
+     "startMs": 96696,
+     "endMs": 97121,
+     "spoken": true
+    },
+    {
+     "id": "ba70ca77-6539-5f43-a664-bd10fd6d0c1b",
+     "text": "token",
+     "startMs": 97121,
+     "endMs": 97691,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "47dbc8b6-d8fb-5bcd-9d70-62aedba9296b",
+   "text": "The sky is blue.",
+   "startMs": 98191,
+   "endMs": 99210,
+   "characters": [
+    {
+     "id": "006cd0db-ff3a-50f9-8b15-82c0782fd440",
+     "text": "The",
+     "startMs": 98191,
+     "endMs": 98307,
+     "spoken": true
+    },
+    {
+     "id": "4a140582-6895-5ac1-a78c-4c8e4e73ea0f",
+     "text": "sky",
+     "startMs": 98307,
+     "endMs": 98629,
+     "spoken": true
+    },
+    {
+     "id": "d27e6127-688a-5925-a3fe-9abd94651b9f",
+     "text": "is",
+     "startMs": 98629,
+     "endMs": 98797,
+     "spoken": true
+    },
+    {
+     "id": "4f6117ec-d3e1-5ae0-9445-f553ee772721",
+     "text": "blue",
+     "startMs": 98797,
+     "endMs": 99210,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "e488d22d-3461-5013-8ddb-5999123ce04f",
+   "text": "It picks one, adds it to the text, and runs again.",
+   "startMs": 99810,
+   "endMs": 103372,
+   "characters": [
+    {
+     "id": "51506cd4-6703-5fd0-a9c8-d13701e130ac",
+     "text": "It",
+     "startMs": 99810,
+     "endMs": 99987,
+     "spoken": true
+    },
+    {
+     "id": "0c074ccb-9bc4-50d3-b4be-ddc9453d7f08",
+     "text": "picks",
+     "startMs": 99987,
+     "endMs": 100412,
+     "spoken": true
+    },
+    {
+     "id": "18853483-ebd8-516d-9559-2f1063d59180",
+     "text": "one",
+     "startMs": 100412,
+     "endMs": 100859,
+     "spoken": true
+    },
+    {
+     "id": "0d9192c9-6e15-5719-8c6f-e0b716b17957",
+     "text": "adds",
+     "startMs": 100859,
+     "endMs": 101164,
+     "spoken": true
+    },
+    {
+     "id": "f9e12941-450b-5baf-a234-53f35f64e1c5",
+     "text": "it",
+     "startMs": 101164,
+     "endMs": 101324,
+     "spoken": true
+    },
+    {
+     "id": "b0ea2ef1-ce9e-576d-9a88-b26bc76bbc5b",
+     "text": "to",
+     "startMs": 101324,
+     "endMs": 101487,
+     "spoken": true
+    },
+    {
+     "id": "7918f2fb-eff6-59a9-a04e-42e81d275e6b",
+     "text": "the",
+     "startMs": 101487,
+     "endMs": 101600,
+     "spoken": true
+    },
+    {
+     "id": "a9bf964d-ca5f-5372-a171-da8e555e45bb",
+     "text": "text",
+     "startMs": 101600,
+     "endMs": 102310,
+     "spoken": true
+    },
+    {
+     "id": "f4c181ac-2741-51dd-bd43-c41f7d954fc0",
+     "text": "and",
+     "startMs": 102310,
+     "endMs": 102532,
+     "spoken": true
+    },
+    {
+     "id": "8c8db678-3a35-5c9f-9abe-691f611ad975",
+     "text": "runs",
+     "startMs": 102532,
+     "endMs": 102837,
+     "spoken": true
+    },
+    {
+     "id": "3cbe7e79-c4c9-578c-aa87-4bbe3c24c0f4",
+     "text": "again",
+     "startMs": 102837,
+     "endMs": 103372,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "75e49eb0-11c7-5544-b94b-7e752fe4cd86",
+   "text": "Token by token, an answer appears.",
+   "startMs": 103772,
+   "endMs": 106223,
+   "characters": [
+    {
+     "id": "5eca2d8e-123c-5934-9287-5bf24cc6c571",
+     "text": "Token",
+     "startMs": 103772,
+     "endMs": 104197,
+     "spoken": true
+    },
+    {
+     "id": "bb15d0c7-fbf7-5c16-be33-4806f2b4a1b2",
+     "text": "by",
+     "startMs": 104197,
+     "endMs": 104341,
+     "spoken": true
+    },
+    {
+     "id": "28a8e824-0912-5a9b-ab71-00bdb7296e79",
+     "text": "token",
+     "startMs": 104341,
+     "endMs": 105091,
+     "spoken": true
+    },
+    {
+     "id": "8c44222d-24e4-5f94-a891-e84f6748c6db",
+     "text": "an",
+     "startMs": 105091,
+     "endMs": 105163,
+     "spoken": true
+    },
+    {
+     "id": "71dfc219-b9fb-5728-873c-094a5e19a278",
+     "text": "answer",
+     "startMs": 105163,
+     "endMs": 105596,
+     "spoken": true
+    },
+    {
+     "id": "69a12f81-fa59-5f73-9d84-1d6991c73d0f",
+     "text": "appears",
+     "startMs": 105596,
+     "endMs": 106223,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "b71fb8e8-68ca-5c64-b87e-e82ad1d4fc33",
+   "text": "So remember: tokens, attention, blocks, prediction.",
+   "startMs": 107223,
+   "endMs": 111584,
+   "characters": [
+    {
+     "id": "539ba19c-fcb9-5dce-8013-42ff17a253df",
+     "text": "So",
+     "startMs": 107223,
+     "endMs": 107440,
+     "spoken": true
+    },
+    {
+     "id": "b8e7545a-0ddf-512e-8aac-9082b17514d1",
+     "text": "remember",
+     "startMs": 107440,
+     "endMs": 108383,
+     "spoken": true
+    },
+    {
+     "id": "28a75c15-9158-5bde-9361-27f39f259401",
+     "text": "tokens",
+     "startMs": 108383,
+     "endMs": 109259,
+     "spoken": true
+    },
+    {
+     "id": "989dc21a-fdaa-5098-99cb-dee07bc7584d",
+     "text": "attention",
+     "startMs": 109259,
+     "endMs": 110112,
+     "spoken": true
+    },
+    {
+     "id": "3bd870b6-1cde-5f77-83c1-4a9cb93bd6af",
+     "text": "blocks",
+     "startMs": 110112,
+     "endMs": 110818,
+     "spoken": true
+    },
+    {
+     "id": "236f5e05-f14a-5163-b642-c2cad1c5e65f",
+     "text": "prediction",
+     "startMs": 110818,
+     "endMs": 111584,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  },
+  {
+   "id": "a86504ff-b013-5ff4-b666-209234c0bc52",
+   "text": "That is a transformer!",
+   "startMs": 112084,
+   "endMs": 113361,
+   "characters": [
+    {
+     "id": "764aa15e-6189-5fe2-a525-ef264e3a242d",
+     "text": "That",
+     "startMs": 112084,
+     "endMs": 112300,
+     "spoken": true
+    },
+    {
+     "id": "9e6138dc-3770-57e2-b1bf-8c90ff8d57f9",
+     "text": "is",
+     "startMs": 112300,
+     "endMs": 112422,
+     "spoken": true
+    },
+    {
+     "id": "4796c7c9-99e5-5ae4-bdb9-4c909cdb3ae1",
+     "text": "a",
+     "startMs": 112422,
+     "endMs": 112488,
+     "spoken": true
+    },
+    {
+     "id": "4e73993a-abaf-5cc2-a3e4-6758994f1e8c",
+     "text": "transformer",
+     "startMs": 112488,
+     "endMs": 113361,
+     "spoken": true
+    }
+   ],
+   "alignmentStatus": "ready"
+  }
+ ]
+}

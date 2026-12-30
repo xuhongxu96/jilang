@@ -1,0 +1,103 @@
+# Shared look of the transformer explainer: fonts, classes and node templates.
+# An include may hold only `fonts`, `styles` and `elements`; ${params} come
+# from the video that includes it.
+
+fonts:
+  display: { file: fonts/Poppins-Bold.woff2, family: Poppins, weight: 700 }
+  displayMedium: { file: fonts/Poppins-Medium.woff2, family: Poppins, weight: 500 }
+  body: { file: fonts/Inter-Medium.woff2, family: Inter, weight: 500 }
+  bodyBold: { file: fonts/Inter-Bold.woff2, family: Inter, weight: 700 }
+  han: { file: fonts/NotoSansSC-Medium.woff2, family: NotoHan, weight: 500 }
+  hanBold: { file: fonts/NotoSansSC-Bold.woff2, family: NotoHan, weight: 700 }
+
+styles:
+  # Canvas and placement
+  night: { background: "radial-gradient(circle at 50% 34%, #1D2450 0%, ${night} 72%)", padding: 0, gap: 0, overflow: hidden }
+  layer: { position: absolute, left: 0, top: 0, width: 1920, height: 1080 }
+  abs: { position: absolute }
+  middle: { position: absolute, left: 0, width: 1920, justifyContent: center }
+
+  # Type
+  title: { fontFamily: "Poppins, NotoHan, sans-serif", weight: 700, fontSize: 64, lineHeight: 1.15, whiteSpace: nowrap }
+  hero: { extends: title, fontSize: 190, letterSpacing: -4 }
+  label: { fontFamily: "Poppins, NotoHan, sans-serif", weight: 500, fontSize: 36, lineHeight: 1.25, color: "${mist}", whiteSpace: nowrap }
+  small: { extends: label, fontSize: 28 }
+  hanzi: { fontFamily: "NotoHan, sans-serif", weight: 700, rubyFont: body, rubySize: 24, rubyGap: 4, whiteSpace: nowrap }
+
+  # Surfaces
+  panel: { background: "rgba(24, 30, 66, 0.92)", radius: 36, border: "2px solid #38427F", shadow: "0 24px 60px rgba(0, 0, 0, 0.35)", padding: 0, gap: 0 }
+  token: { background: "#262E63", radius: 20, border: "2px solid #4A56A6", shadow: none, padding: 0, gap: 0, height: 96 }
+  tokenHot: { extends: token, background: "${key}", border: "2px solid ${key}", color: "${night}" }
+  bubble: { radius: 34, padding: "22 40", shadow: none }
+
+  # The colors carry meaning in every scene
+  isQuery: { color: "${query}" }
+  isKey: { color: "${key}" }
+  isValue: { color: "${value}" }
+
+  subtitle:
+    bottom: 34
+    height: 132
+    stroke: "0 transparent"
+    fontFamily: "Inter, NotoHan, sans-serif"
+    weight: 500
+    fontSize: "${captionSize}"
+    lineHeight: 1.2
+    color: "#AEB6E0"
+    highlightColor: "${paper}"
+    accentColor: "${key}"
+    translationColor: "${paper}"
+    translationSize: 34
+    translationWeight: 500
+    translationGap: 8
+    background: "rgba(9, 12, 28, 0.82)"
+    radius: 22
+    textPadding: "14px 38px 16px"
+    fitWidth: 0.86
+    captionEntrance: fade
+
+elements:
+  # Every declared input is required, so a forgotten one fails with its name.
+  chapterTag:
+    inputs: [no, title, han]
+    template:
+      type: row
+      class: abs
+      style: { left: 72, top: 52, gap: 22 }
+      animate: [{ preset: slideIn, direction: left, options: { distance: 60 }, when: 0.2 }]
+      children:
+        - type: badge
+          style: { width: 60, height: 60, fontSize: 32, background: "${violet}", color: "${night}", shadow: none }
+          children: [{ type: text, class: title, text: "${input.no}", style: { fontSize: 32 } }]
+        - { type: text, class: title, text: "${input.title}", style: { fontSize: 44 } }
+        - { type: text, class: hanzi, text: "${input.han}", style: { fontSize: 34, rubySize: 18, rubyGap: 1, color: "${mist}", rubyColor: "${mist}" } }
+
+  # A labelled bar that grows out of its left edge
+  scoreBar:
+    inputs: [word, percent, width, color, when]
+    template:
+      type: row
+      style: { gap: 28, width: 1240, justifyContent: flex-start }
+      children:
+        - { type: text, class: label, text: "${input.word}", style: { width: 210, align: right, color: "${paper}", fontSize: 44 } }
+        - type: stack
+          style: { width: 860, height: 62, radius: 16, overflow: hidden, background: "#1A2150" }
+          children:
+            - type: box
+              style: { position: absolute, left: 0, top: 0, width: "${input.width}", height: 62, radius: 16, background: "${input.color}" }
+              animate: [{ preset: slideIn, direction: left, options: { distance: 860 }, duration: 0.8, when: "${input.when}" }]
+        - { type: text, class: title, text: "${input.percent}", style: { fontSize: 44 }, animate: [{ preset: fadeIn, when: "${input.when}", duration: 0.7 }] }
+
+  vectorCard:
+    inputs: [letter, name, line, look, tint, when]
+    template:
+      type: card
+      class: panel
+      style: { width: 500, height: 262, border: "3px solid ${input.tint}" }
+      animate: [{ preset: slideIn, direction: up, options: { distance: 90 }, duration: 0.6, when: "${input.when}" }]
+      children:
+        - type: badge
+          style: { position: top-left, top: -34, left: 34, width: 76, height: 76, background: "${input.tint}", color: "${night}" }
+          children: [{ type: text, class: title, text: "${input.letter}", style: { fontSize: 40 } }]
+        - { type: text, class: [title, "${input.look}"], text: "${input.name}", style: { fontSize: 58 } }
+        - { type: text, class: label, text: "${input.line}", style: { color: "${paper}", fontSize: 34 } }

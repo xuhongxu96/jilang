@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480">
+<g stroke="#6D7BD8" stroke-width="2.5" opacity="0.65">
+<path d="M90 90L300 40"/>
+<path d="M90 90L300 140"/>
+<path d="M90 90L300 240"/>
+<path d="M90 90L300 340"/>
+<path d="M90 90L300 440"/>
+<path d="M90 190L300 40"/>
+<path d="M90 190L300 140"/>
+<path d="M90 190L300 240"/>
+<path d="M90 190L300 340"/>
+<path d="M90 190L300 440"/>
+<path d="M90 290L300 40"/>
+<path d="M90 290L300 140"/>
+<path d="M90 290L300 240"/>
+<path d="M90 290L300 340"/>
+<path d="M90 290L300 440"/>
+<path d="M90 390L300 40"/>
+<path d="M90 390L300 140"/>
+<path d="M90 390L300 240"/>
+<path d="M90 390L300 340"/>
+<path d="M90 390L300 440"/>
+<path d="M300 40L510 90"/>
+<path d="M300 40L510 190"/>
+<path d="M300 40L510 290"/>
+<path d="M300 40L510 390"/>
+<path d="M300 140L510 90"/>
+<path d="M300 140L510 190"/>
+<path d="M300 140L510 290"/>
+<path d="M300 140L510 390"/>
+<path d="M300 240L510 90"/>
+<path d="M300 240L510 190"/>
+<path d="M300 240L510 290"/>
+<path d="M300 240L510 390"/>
+<path d="M300 340L510 90"/>
+<path d="M300 340L510 190"/>
+<path d="M300 340L510 290"/>
+<path d="M300 340L510 390"/>
+<path d="M300 440L510 90"/>
+<path d="M300 440L510 190"/>
+<path d="M300 440L510 290"/>
+<path d="M300 440L510 390"/>
+</g>
+<circle cx="90" cy="90" r="26" fill="#5CE1E6" stroke="#0D1126" stroke-width="6"/>
+<circle cx="90" cy="190" r="26" fill="#5CE1E6" stroke="#0D1126" stroke-width="6"/>
+<circle cx="90" cy="290" r="26" fill="#5CE1E6" stroke="#0D1126" stroke-width="6"/>
+<circle cx="90" cy="390" r="26" fill="#5CE1E6" stroke="#0D1126" stroke-width="6"/>
+<circle cx="300" cy="40" r="26" fill="#8C7BFF" stroke="#0D1126" stroke-width="6"/>
+<circle cx="300" cy="140" r="26" fill="#8C7BFF" stroke="#0D1126" stroke-width="6"/>
+<circle cx="300" cy="240" r="26" fill="#8C7BFF" stroke="#0D1126" stroke-width="6"/>
+<circle cx="300" cy="340" r="26" fill="#8C7BFF" stroke="#0D1126" stroke-width="6"/>
+<circle cx="300" cy="440" r="26" fill="#8C7BFF" stroke="#0D1126" stroke-width="6"/>
+<circle cx="510" cy="90" r="26" fill="#FF7AA2" stroke="#0D1126" stroke-width="6"/>
+<circle cx="510" cy="190" r="26" fill="#FF7AA2" stroke="#0D1126" stroke-width="6"/>
+<circle cx="510" cy="290" r="26" fill="#FF7AA2" stroke="#0D1126" stroke-width="6"/>
+<circle cx="510" cy="390" r="26" fill="#FF7AA2" stroke="#0D1126" stroke-width="6"/>
+</svg>
