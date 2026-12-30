@@ -48,8 +48,6 @@ https://github.com/user-attachments/assets/a473dcd7-bdd7-4103-b799-d0714c2d9be2
 
 [Download](docs/example.mp4) (2 minutes)
 
-
-
 **看懂Transformer** explains how a transformer works in two minutes. It is also
 a tour of the language: each scene starts with a comment that names what it
 shows, from templates, word triggers and karaoke to paths that morph.
@@ -120,9 +118,9 @@ Contributor rules and invariants are in [`AGENTS.md`](AGENTS.md).
 
 ## License
 
-- **The engine** (code, tests and docs) is under the [Apache License 2.0](LICENSE).
-- **The example** in `public/` is for reference only: you may read it and run
-  it unmodified, but not modify or publish it. See
-  [`public/LICENSE.md`](public/LICENSE.md). Fonts there keep their own license.
+- **jilang**, including the example video and its media, is under the
+  [Apache License 2.0](LICENSE): use, change and publish it freely.
+- **The fonts** in `public/fonts/` are under the
+  [SIL Open Font License](public/fonts/LICENSE.txt).
 - **Remotion**, which this engine depends on, has [its own license](https://www.remotion.dev/license);
   some companies need a paid one.
