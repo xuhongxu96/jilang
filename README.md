@@ -44,9 +44,11 @@ Editing a YAML refreshes the Studio.
 
 ## The example
 
-[![Highlights of the example video](docs/example.webp)](docs/example.mp4)
+https://github.com/user-attachments/assets/a473dcd7-bdd7-4103-b799-d0714c2d9be2
 
-[▶ Watch the whole video with sound](docs/example.mp4) (2 minutes)
+[Download](docs/example.mp4) (2 minutes)
+
+
 
 **看懂Transformer** explains how a transformer works in two minutes. It is also
 a tour of the language: each scene starts with a comment that names what it
