@@ -1,0 +1,152 @@
+- name: ruby length mismatch
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: 真好看哪, ruby: [zhēn, hǎo, kàn] }
+  error: 'test.yaml: scenes[0].children[0] (text): ruby has 3 entries but text has
+    4 characters — use "_" (or "") for a character with no ruby (e.g. erhua 儿)'
+
+- name: unknown component type
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: tezt, text: hi }
+  error: 'test.yaml: scenes[0].children[0]: unknown component type "tezt".
+    Available types: audio, badge, banner, box, card, column, grid, image,
+    lottie, row, shape, stack, text, video'
+
+- name: inline ruby syllable mismatch
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: "so {真好看|zhēn hǎo}!" }
+  error: 'test.yaml: scenes[0].children[0] (text): segment "{真好看|zhēn hǎo}" has 2
+    syllable(s) but 3 character(s) — use "_" for a character with no ruby (e.g.
+    {会儿|huìr _})'
+
+- name: inline ruby unclosed brace
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: "so {真好看 pretty" }
+  error: 'test.yaml: scenes[0].children[0] (text): unclosed "{" — write ruby runs
+    as {汉字|pīn yīn}'
+
+- name: inline ruby combined with ruby array
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: "{啊|a}", ruby: [a] }
+  error: 'test.yaml: scenes[0].children[0] (text): use either "ruby:" or inline
+    {汉字|pīn yīn} markup, not both'
+
+- name: grid with zero columns
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: grid, columns: 0, children: [] }
+  error: "test.yaml: scenes[0].children[0] (grid): columns: Too small: expected
+    number to be >=1"
+
+- name: lottie src not json
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: lottie, src: anim.gif }
+  error: "test.yaml: scenes[0].children[0] (lottie): src: lottie src must be a
+    .json animation file"
+
+- name: gif props on a static image
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: image, src: pic.png, loop: true }
+  error: 'test.yaml: scenes[0].children[0] (image): "loop"/"playbackRate" only
+    apply to GIFs — src must end in .gif (or set gif: true)'
+
+- name: crop rect out of bounds
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: image, src: pic.png, crop: [ 0.7, 0, 0.5, 0.5 ] }
+  error: "test.yaml: scenes[0].children[0] (image): crop: crop rect must be [x, y,
+    w, h] as 0–1 fractions with x+w ≤ 1 and y+h ≤ 1"
+
+- name: crop rect with zero size
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: image, src: pic.png, crop: [ 0, 0, 0, 0.5 ] }
+  error: "test.yaml: scenes[0].children[0] (image): crop: crop rect must be [x, y,
+    w, h] as 0–1 fractions with x+w ≤ 1 and y+h ≤ 1"
+
+- name: pencil brush on a path that is not one cubic stroke
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: shape, shape: path, brush: pencil, d: "M0 0 L10 10" }
+  error: 'test.yaml: scenes[0].children[0] (shape): brush "pencil" needs a single
+    absolute cubic stroke ("M x y C …")'
+
+- name: reveal on a gif
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: image, src: pic.gif, reveal: { d: "M0 0 L10 10" } }
+  error: 'test.yaml: scenes[0].children[0] (image): "reveal" does not apply to GIFs'
+
+- name: lottie data not loaded
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: lottie, src: anim.json }
+  error: 'test.yaml: could not load lottie animation "anim.json"'
+
+- name: unknown shape value
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: shape, shape: rectangle }
+  error: 'test.yaml: scenes[0].children[0] (shape): shape: Invalid option:
+    expected one of "circle"|"underline"|"arrow"|"path"'
+
+- name: shape thickness zero
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: shape, shape: circle, thickness: 0 }
+  error: "test.yaml: scenes[0].children[0] (shape): thickness: Too small: expected
+    number to be >0"
+
+- name: path shape without d
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: shape, shape: path }
+  error: 'test.yaml: scenes[0].children[0] (shape): shape "path" requires "d" (SVG
+    path data)'
+
+- name: d on a non-path shape
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: shape, shape: arrow, d: "M0 0 L10 10" }
+  error: 'test.yaml: scenes[0].children[0] (shape): "d", "viewBox", "dash" and
+    "brush" only apply to shape "path"'

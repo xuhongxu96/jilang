@@ -1,0 +1,76 @@
+- name: unknown class
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: hi, class: nope }
+  error: 'test.yaml: scenes[0].children[0]: unknown style class "nope"; available:
+    (none)'
+
+- name: text exceeds its layout width
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: box
+            style: { width: 100 }
+            children:
+              - type: text
+                text: abcdefghij
+                style: { fontSize: 20, whiteSpace: nowrap }
+  error: 'test.yaml: scenes[0].children[0].children[0] (text): estimated width
+    112px exceeds available 100px for nowrap text "abcdefghij" — add a semantic
+    line break, use a two-line layout, or widen the container'
+
+- name: nowrap row exceeds its layout width
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: row
+            style: { width: 100, whiteSpace: nowrap, gap: 4 }
+            children:
+              - { type: text, text: abcdef, style: { fontSize: 20 } }
+              - { type: text, text: ghijkl, style: { fontSize: 20 } }
+  error: "test.yaml: scenes[0].children[0]: nowrap row content is estimated at
+    138px but only 100px is available — use a centered semantic stack or a wider
+    container"
+
+- name: circular style extends
+  video: |
+    styles:
+      a: { extends: b, color: red }
+      b: { extends: a }
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: circular "extends" between style classes: a → b → a'
+
+- name: unknown google font
+  video: |
+    fonts:
+      display: { google: Comic Sans MS }
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: fonts.display: Google font "Comic Sans MS" is not in the
+    bundled allowlist (Inter, Montserrat, Noto Sans SC, Noto Sans TC, Noto Serif
+    SC, Poppins, Roboto). Use one of those or a local "file:" font.'
+
+- name: unknown position keyword
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: hi, style: { position: top-lft } }
+  error: 'test.yaml: scenes[0].children[0]: unknown position "top-lft"; use one of
+    bottom, bottom-left, bottom-right, center, left, right, top, top-left,
+    top-right or a CSS position value'
+
+- name: local font with bad style
+  video: |
+    fonts:
+      han: { file: fonts/x.woff2, family: X, style: oblique }
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: hi }
+  error: "test.yaml: fonts.han: Invalid input"

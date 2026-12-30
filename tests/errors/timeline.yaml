@@ -1,0 +1,53 @@
+- name: occurrence 99
+  video: |
+    tracks:
+      - { type: audio, id: narration, src: narration.mp3 }
+    scenes:
+      - duration: 5s
+        children:
+          - type: text
+            text: hi
+            animate:
+              - { preset: popIn, when: { word: 啊, occurrence: 99 } }
+  error: 'test.yaml: scenes[0].children[0].animate[0]: word "啊" occurrence 99
+    requested, but only 2 match(es) found in track "narration" (matching is
+    substring-based on caption tokens)'
+
+- name: transition longer than scene
+  video: |
+    scenes:
+      - duration: 1s
+        transition: { type: fade, duration: 2s }
+        children: []
+      - duration: 5s
+  error: "test.yaml: scenes[0].transition: 60 frames is too long — transitions
+    must be shorter than both adjacent scenes (30 and 150 frames)"
+
+- name: signal cycle
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, id: a, text: A, at: { signal: b.appear } }
+          - { type: text, id: b, text: B, at: { signal: a.appear } }
+  error: 'test.yaml: signal triggers form a cycle and cannot be resolved:
+    scenes[0].children[0].at → "b.appear", scenes[0].children[1].at →
+    "a.appear"'
+
+- name: unknown signal
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: hi, at: { signal: ghost.appear } }
+  error: 'test.yaml: scenes[0].children[0].at: unknown signal "ghost.appear".
+    Signals look like "<nodeId>.appear", "<nodeId>.disappear",
+    "scene:<sceneId>.start" or "scene:<sceneId>.end" (known ids: none)'
+
+- name: middle scene without end
+  video: |
+    scenes:
+      - children: []
+      - duration: 5s
+  error: 'test.yaml: scenes[0]: needs "duration:" or "endAt:" (only the last scene
+    may omit them to run until the tracks end)'

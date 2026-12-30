@@ -1,0 +1,213 @@
+- name: decorations flat list form
+  video: |
+    decorations:
+      - { type: text, text: deco }
+    scenes:
+      - duration: 5s
+  error: "test.yaml: decorations: must be a map of named groups, e.g. decorations:
+    { ambient: [ { use: cloud } ] } — the flat list form is no longer supported"
+
+- name: decorations group not a list
+  video: |
+    decorations:
+      ambient: { type: text, text: deco }
+    scenes:
+      - duration: 5s
+  error: "test.yaml: decorations.ambient: must be a non-empty list of node mappings"
+
+- name: decorations unknown group
+  video: |
+    decorations:
+      ambient: [ { type: text, text: deco } ]
+    scenes:
+      - duration: 5s
+        decorations: ghost
+  error: 'test.yaml: scenes[0].decorations: unknown decoration group "ghost"
+    (available: ambient)'
+
+- name: decorations duplicate group
+  video: |
+    decorations:
+      ambient: [ { type: text, text: deco } ]
+    scenes:
+      - duration: 5s
+        decorations: [ambient, ambient]
+  error: 'test.yaml: scenes[0].decorations: duplicate decoration group "ambient"'
+
+- name: decorations bad selection type
+  video: |
+    decorations:
+      ambient: [ { type: text, text: deco } ]
+    scenes:
+      - duration: 5s
+        decorations: 3
+  error: "test.yaml: scenes[0].decorations: use a group name, a list of group
+    names, or false"
+
+- name: unknown element
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { use: ghost }
+  error: 'test.yaml: scenes[0].children[0].use: unknown element "ghost"'
+
+- name: element cycle
+  video: |
+    elements:
+      a: { use: b }
+      b: { use: a }
+    scenes:
+      - duration: 5s
+        children:
+          - { use: a }
+  error: 'test.yaml: scenes[0].children[0] (expanded from element "a") (expanded
+    from element "b").use: element cycle detected: a -> b -> a'
+
+- name: element input missing
+  video: |
+    elements:
+      label:
+        inputs: [text, when]
+        template: { type: text, text: "${input.text}", at: "${input.when}" }
+    scenes:
+      - duration: 5s
+        children:
+          - { use: label, inputs: { text: hello } }
+  error: 'test.yaml: scenes[0].children[0].inputs: missing required input(s) for
+    element "label": when'
+
+- name: element input unknown
+  video: |
+    elements:
+      label:
+        inputs: [text]
+        template: { type: text, text: "${input.text}" }
+    scenes:
+      - duration: 5s
+        children:
+          - { use: label, inputs: { text: hello, typo: nope } }
+  error: 'test.yaml: scenes[0].children[0].inputs: unknown input(s) for element
+    "label": typo'
+
+- name: element input duplicate declaration
+  video: |
+    elements:
+      label:
+        inputs: [text, text]
+        template: { type: text, text: "${input.text}" }
+    scenes:
+      - duration: 5s
+        children:
+          - { use: label, inputs: { text: hello } }
+  error: 'test.yaml: elements.label.inputs: duplicate input "text"'
+
+- name: element template undeclared input reference
+  video: |
+    elements:
+      label:
+        inputs: [text]
+        template: { type: text, text: "${input.missing}" }
+    scenes:
+      - duration: 5s
+        children:
+          - { use: label, inputs: { text: hello } }
+  error: 'test.yaml: scenes[0].children[0] (expanded from element "label").text:
+    template references undeclared input "missing"'
+
+- name: nested repeat
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: card
+            repeat: [1]
+            children:
+              - { type: text, repeat: [a], text: "${item}" }
+  error: "test.yaml: scenes[0].children[0].children[0].repeat: nested repeat is
+    not supported in v1"
+
+- name: empty repeat
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, repeat: [], text: hi }
+  error: "test.yaml: scenes[0].children[0].repeat: must be a non-empty list"
+
+- name: empty repeat map item
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, repeat: [{}], text: hi }
+  error: "test.yaml: scenes[0].children[0].repeat[0]: repeat item maps cannot be
+    empty"
+
+- name: nested-map repeat item
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: text
+            repeat:
+              - { label: { nested: no } }
+            text: "${item.label}"
+  error: "test.yaml: scenes[0].children[0].repeat[0].label: repeat item values
+    must be scalar"
+
+- name: item key on scalar
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, repeat: [hi], text: "${item.label}" }
+  error: 'test.yaml: scenes[0].children[0]: "${item.label}" requires repeat items
+    to be maps'
+
+- name: unknown item key
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: text
+            repeat:
+              - { label: hi }
+            text: "${item.missing}"
+  error: 'test.yaml: scenes[0].children[0]: unknown repeat item key "missing"'
+
+- name: non-interpolated repeated id
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, repeat: [a, b], id: fixed, text: "${item}" }
+  error: "test.yaml: scenes[0].children[0].id: repeated nodes need a unique id;
+    interpolate it (e.g. id: card-${index})"
+
+- name: include with scenes
+  video: |
+    include: [lib/bad.yaml]
+    scenes:
+      - duration: 5s
+  includes:
+    lib/bad.yaml: |
+      scenes: []
+  error: 'test.yaml: include "lib/bad.yaml": top-level key "scenes" is not allowed
+    (allowed: styles, fonts, elements)'
+
+- name: include missing from includeTexts
+  video: |
+    include: [lib/missing.yaml]
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: could not load include "lib/missing.yaml"'
+
+- name: reserved param item
+  video: |
+    params:
+      item: 1
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: params: "item" is reserved for authoring expansion and cannot
+    be declared'

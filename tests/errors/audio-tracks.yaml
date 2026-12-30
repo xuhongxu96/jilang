@@ -1,0 +1,40 @@
+- name: duck under unknown
+  video: |
+    tracks:
+      - { type: audio, id: bed, src: bed.mp3, duck: { under: ghost } }
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: tracks[0].duck.under: unknown track "ghost"'
+
+- name: duck under self
+  video: |
+    tracks:
+      - { type: audio, id: bed, src: bed.mp3, duck: { under: bed } }
+    scenes:
+      - duration: 5s
+  error: "test.yaml: tracks[0].duck.under: cannot duck a track under itself"
+
+- name: duck target too high
+  video: |
+    tracks:
+      - { type: audio, id: voice, src: voice.mp3 }
+      - { type: audio, id: bed, src: bed.mp3, duck: { under: voice, to: 3 } }
+    scenes:
+      - duration: 5s
+  error: "test.yaml: tracks[1].duck.to: Too big: expected number to be <=1"
+
+- name: track window to before from
+  video: |
+    tracks:
+      - { type: audio, id: bed, src: bed.mp3, from: 10s, to: 5s }
+    scenes:
+      - duration: 5s
+  error: "test.yaml: tracks[0].to (5s) must be after from (10s)"
+
+- name: track offset negative
+  video: |
+    tracks:
+      - { type: audio, id: bed, src: bed.mp3, offset: -1s }
+    scenes:
+      - duration: 5s
+  error: "test.yaml: tracks[0].offset: must be non-negative"

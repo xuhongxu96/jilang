@@ -1,0 +1,12 @@
+# Tables and YAML examples are aligned by hand or generated
+docs
+
+# Generated
+package-lock.json
+src/Root.tsx
+
+# Content
+out
+public
+tests/errors
+tests/fixtures

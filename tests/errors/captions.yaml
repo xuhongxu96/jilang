@@ -1,0 +1,77 @@
+- name: captions without sidecar
+  video: |
+    tracks:
+      - { type: audio, id: voice, src: missing.mp3 }
+      - { type: captions, of: voice }
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: tracks: no caption file found for track "voice" — expected a transcript .json
+    with the same name next to its media file'
+
+- name: caption mute phrase has no matchable characters
+  video: |
+    tracks:
+      - { type: audio, id: narration, src: narration.mp3 }
+      - { type: captions, of: narration, mute: ["!!!"] }
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: tracks (captions of "narration"): mute[0] "!!!" has no
+    alphanumeric characters to match'
+
+- name: caption mute phrase matches multiple pages
+  video: |
+    tracks:
+      - { type: audio, id: narration, src: narration.mp3 }
+      - { type: captions, of: narration, mute: ["啊"] }
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: tracks (captions of "narration"): mute[0] "啊" matches 2
+    caption pages — disambiguate with { text: "啊", occurrences: [...] }
+    (1-based, transcript order)'
+
+- name: caption mute occurrence out of range
+  video: |
+    tracks:
+      - { type: audio, id: narration, src: narration.mp3 }
+      - { type: captions, of: narration, mute: [{ text: "啊", occurrences: [99] }] }
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: tracks (captions of "narration"): mute[0] "啊" occurrence 99
+    requested, but only 2 caption page(s) match'
+
+- name: translate line not found in transcript
+  video: |
+    tracks:
+      - { type: audio, id: narration, src: narration.mp3 }
+      - type: captions
+        of: narration
+        translate:
+          - { line: "紫色的独角兽乱入", to: "a purple unicorn" }
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: tracks (captions of "narration"): translate[0] line
+    "紫色的独角兽乱入" not found in transcript after the previous entry — entries must
+    be in transcript order'
+
+- name: translate line unbalanced backtick
+  video: |
+    tracks:
+      - { type: audio, id: narration, src: narration.mp3 }
+      - type: captions
+        of: narration
+        translate:
+          - { line: "你好`世界", to: "hi" }
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: tracks (captions of "narration"): translate[0].line:
+    unbalanced backtick — write accent spans as `like this`'
+
+- name: duck under captionless
+  video: |
+    tracks:
+      - { type: audio, id: voice, src: voice.mp3 }
+      - { type: audio, id: bed, src: bed.mp3, duck: { under: voice } }
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: tracks[1].duck.under: track "voice" has no sibling transcript
+    JSON'

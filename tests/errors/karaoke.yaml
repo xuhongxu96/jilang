@@ -1,0 +1,43 @@
+- name: karaoke text not in captions
+  video: |
+    tracks:
+      - { type: audio, id: narration, src: narration.mp3 }
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: notinthecaptions, karaoke: true }
+  error: 'test.yaml: scenes[0].children[0].karaoke: karaoke text
+    "notinthecaptions" matched "" from token 1 up to token 1, then expected "n"
+    but the captions continue "do"'
+
+- name: karaoke occurrence 99
+  video: |
+    tracks:
+      - { type: audio, id: narration, src: narration.mp3 }
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: Why, karaoke: { occurrence: 99 } }
+  error: 'test.yaml: scenes[0].children[0].karaoke: occurrence 99 requested, but
+    only 1 match(es) found in track "narration"'
+
+- name: karaoke without captioned track
+  video: |
+    tracks:
+      - { type: audio, id: voice, src: missing.mp3 }
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: hi, karaoke: true }
+  error: "test.yaml: scenes[0].children[0].karaoke: karaoke needs 'in: <trackId>'
+    when no captioned track exists"
+
+- name: karaoke in unknown track
+  video: |
+    tracks:
+      - { type: audio, id: narration, src: narration.mp3 }
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: hi, karaoke: { in: ghost } }
+  error: 'test.yaml: scenes[0].children[0].karaoke: track "ghost" has no captions'

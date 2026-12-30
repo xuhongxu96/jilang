@@ -1,0 +1,72 @@
+// Where the videos live. The engine is content-agnostic: `public/` holds the
+// bundled examples, and JILANG_PUBLIC_DIR (environment or .env) points it at
+// another content repository's public directory instead.
+
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import YAML from "yaml";
+
+if (existsSync(".env")) {
+  process.loadEnvFile(".env");
+}
+
+export const publicDir = path.resolve(
+  process.env.JILANG_PUBLIC_DIR || "public",
+);
+const videosDir = path.join(publicDir, "videos");
+// The content repository itself, where its own tests and guides live.
+export const contentRoot = path.dirname(publicDir);
+
+if (!existsSync(publicDir)) {
+  throw new Error(
+    `content directory ${publicDir} does not exist — check JILANG_PUBLIC_DIR in .env`,
+  );
+}
+
+export interface VideoFile {
+  // Public-relative path with forward slashes, e.g. videos/啊/a-sound.yaml.
+  yamlFile: string;
+  id: string;
+  // The parsed document; null when the YAML does not parse.
+  doc: Record<string, unknown> | null;
+  // Whether `id` was declared in the YAML rather than derived.
+  declaredId: boolean;
+}
+
+const fallbackId = (file: string) =>
+  path
+    .basename(file)
+    .replace(/\.ya?ml$/, "")
+    .replace(/[^a-zA-Z0-9-]/g, "-");
+
+const readVideo = (file: string): VideoFile => {
+  const yamlFile = path.relative(publicDir, file).split(path.sep).join("/");
+  let doc: VideoFile["doc"] = null;
+  try {
+    doc = YAML.parse(readFileSync(file, "utf8"));
+  } catch {
+    // Keep the video listed: the Studio shows the syntax error itself.
+  }
+  const id = typeof doc?.id === "string" ? doc.id.trim() : "";
+  return {
+    yamlFile,
+    id: id || fallbackId(file),
+    doc,
+    declaredId: id !== "",
+  };
+};
+
+// Every YAML below videos/, in a stable order.
+export const listVideos = (): VideoFile[] => {
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true })
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .flatMap((entry) => {
+        const file = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          return walk(file);
+        }
+        return /\.ya?ml$/.test(entry.name) ? [file] : [];
+      });
+  return existsSync(videosDir) ? walk(videosDir).map(readVideo) : [];
+};

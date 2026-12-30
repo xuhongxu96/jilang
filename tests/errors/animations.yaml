@@ -1,0 +1,122 @@
+- name: crop animation without a target rect
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: image
+            src: pic.png
+            animate:
+              - { preset: crop, when: 1s }
+  error: 'test.yaml: scenes[0].children[0].animate[0]: "crop" animation needs a
+    "to" rectangle ([x, y, w, h])'
+
+- name: to on a non-crop animation
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: image
+            src: pic.png
+            animate:
+              - { preset: fadeIn, to: [ 0, 0, 0.5, 0.5 ] }
+  error: 'test.yaml: scenes[0].children[0].animate[0]: "to" is only valid on the
+    "crop" animation, not "fadeIn"'
+
+- name: crop animation on a non-image node
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: text
+            text: hi
+            animate:
+              - { preset: crop, to: [ 0, 0, 0.5, 0.5 ], when: 1s }
+  error: 'test.yaml: scenes[0].children[0]: the "crop" animation is only valid on
+    image nodes'
+
+- name: morph animation without a path
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: shape
+            shape: path
+            d: "M0 0 C1 1 2 2 3 3"
+            animate: [{ preset: morph, when: 1s }]
+  error: 'test.yaml: scenes[0].children[0].animate[0]: "morph" animation needs a
+    "path" to bend into ("M x y C …")'
+
+- name: morph animation on a non-path node
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: text
+            text: hi
+            animate: [{ preset: morph, path: "M0 0 C1 1 2 2 3 3", when: 1s }]
+  error: 'test.yaml: scenes[0].children[0]: the "morph" animation is only valid on
+    shape nodes with shape: path'
+
+- name: morph between curves with different segment counts
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: shape
+            shape: path
+            d: "M0 0 C1 1 2 2 3 3"
+            animate: [{ preset: morph, path: "M0 0 C1 1 2 2 3 3 4 4 5 5 6 6" }]
+  error: 'test.yaml: scenes[0].children[0].animate[0]: "path" has 2 cubic
+    segment(s) but the line has 1 — both curves need the same number'
+
+- name: options on an animation without knobs
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: text
+            text: hi
+            animate:
+              - { preset: popIn, options: { x: 20 } }
+  error: 'test.yaml: scenes[0].children[0].animate[0]: "options" is only valid on
+    the "shake", "pulse", "wiggle", "slideIn", "slideOut", "move" animations,
+    not "popIn"'
+
+- name: shake options with non-numeric value
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - type: image
+            src: pic.png
+            animate:
+              - { preset: shake, when: 1s, options: { x: big } }
+  error: "test.yaml: scenes[0].children[0].animate[0].options.x: Invalid input:
+    expected number, received string"
+
+- name: stagger on text
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: hi, stagger: 0.2s }
+  error: "test.yaml: scenes[0].children[0]: stagger is only supported on container
+    nodes"
+
+- name: negative stagger
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: column, stagger: -1s, children: [] }
+  error: "test.yaml: scenes[0].children[0].stagger: must be non-negative"
+
+- name: options on fadeIn
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: hi, animate: [{ preset: fadeIn, options: { amount: 1 } }] }
+  error: 'test.yaml: scenes[0].children[0].animate[0]: "options" is only valid on
+    the "shake", "pulse", "wiggle", "slideIn", "slideOut", "move" animations,
+    not "fadeIn"'

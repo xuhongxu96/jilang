@@ -1,0 +1,56 @@
+- name: reference to undeclared param
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: hi, style: { color: "${nope}" } }
+  error: 'test.yaml: scenes[0].children[0].style.color: unknown param "${nope}" —
+    declared params: (none)'
+
+- name: invalid param declaration name
+  video: |
+    params:
+      1bad: 5
+    scenes:
+      - duration: 5s
+  error: 'test.yaml: params: invalid name "1bad" — names must start with a letter
+    and contain only letters, digits and _'
+
+- name: param declaration with non-scalar default
+  video: |
+    params:
+      accent: [1, 2]
+    scenes:
+      - duration: 5s
+  error: "test.yaml: params.accent: default must be a string, number or boolean
+    (got array)"
+
+- name: if with non-boolean value
+  video: |
+    params:
+      accent: "#FFD23F"
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: hi, if: "${accent}" }
+  error: "test.yaml: scenes[0].children[0].if: Invalid input: expected boolean,
+    received string"
+
+- name: user param not declared
+  video: |
+    scenes:
+      - duration: 5s
+  params:
+    accent: "#FF0000"
+  error: 'test.yaml: params: "accent" is not declared in the YAML (declared: none)'
+
+- name: user param with wrong type
+  video: |
+    params:
+      captionSize: 88
+    scenes:
+      - duration: 5s
+  params:
+    captionSize: big
+  error: 'test.yaml: params.captionSize: expected a number (default 88), got
+    string "big"'
