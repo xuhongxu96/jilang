@@ -51,3 +51,11 @@
       - duration: 5s
   error: 'test.yaml: scenes[0]: needs "duration:" or "endAt:" (only the last scene
     may omit them to run until the tracks end)'
+
+- name: chapter without a name
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: hi, chapter: " " }
+  error: "test.yaml: scenes[0].children[0].chapter: must be a name, not empty text"

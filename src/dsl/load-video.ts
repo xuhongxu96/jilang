@@ -4,6 +4,7 @@
 import { CaptionWithSentence, parseCaptionSidecar } from "./caption-sidecar";
 import { listIncludes, parseSpec } from "./parse";
 import { resolveVideo } from "./resolver";
+import { TranscriptLine, transcriptLines } from "./transcript";
 import { ParamMap, RawNode, RawSpec, ResolvedVideo } from "./types";
 
 export interface VideoSource {
@@ -101,6 +102,7 @@ const loadLotties = async (
 interface LoadedVideo {
   video: ResolvedVideo;
   captionsByTrack: Record<string, CaptionWithSentence[]>;
+  transcript: TranscriptLine[];
 }
 
 export const loadVideo = async (
@@ -132,5 +134,11 @@ export const loadVideo = async (
   for (const warning of video.warnings) {
     source.warn(`${yamlFile}: ${warning}`);
   }
-  return { video, captionsByTrack };
+  const transcript = transcriptLines(
+    spec.tracks,
+    captionsByTrack,
+    video.fps,
+    video.durationInFrames,
+  );
+  return { video, captionsByTrack, transcript };
 };

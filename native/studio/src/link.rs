@@ -17,6 +17,8 @@ use jilang_core::{
 use serde::Deserialize;
 use serde_json::json;
 
+use crate::transcript::Line;
+
 #[derive(Debug, Clone, Deserialize)]
 pub struct Entry {
     pub id: String,
@@ -27,7 +29,7 @@ pub struct Entry {
 #[serde(tag = "type", rename_all = "lowercase")]
 enum Message {
     Videos { videos: Vec<Entry> },
-    Video { id: String, video: serde_json::Value },
+    Video { id: String, video: serde_json::Value, transcript: Vec<Line> },
     Error { id: String, message: String },
     Export { id: String, state: ExportState },
 }
@@ -66,6 +68,7 @@ pub struct Loaded {
     pub id: String,
     pub video: Video,
     pub fonts: Vec<FontFile>,
+    pub transcript: Vec<Line>,
 }
 
 pub fn listen(public_dir: PathBuf, cache: PathBuf, send: impl Fn(Event)) {
@@ -82,9 +85,10 @@ pub fn listen(public_dir: PathBuf, cache: PathBuf, send: impl Fn(Event)) {
             Message::Videos { videos } => send(Event::Videos(videos)),
             Message::Error { id, message } => send(Event::Error { id, message }),
             Message::Export { id, state } => send(Event::Export { id, state }),
-            Message::Video { id, video } => {
+            Message::Video { id, video, transcript } => {
                 let used = provision::characters(&video);
-                if let Err(error) = load(&id, video, &used, &public_dir, &cache, &mut library, &send) {
+                let loaded = parse(&id, video, transcript, &used, &public_dir, &cache);
+                if let Err(error) = loaded.and_then(|loaded| show(loaded, &mut library, &send)) {
                     send(Event::Error { id, message: format!("{error:#}") });
                 }
             }
@@ -93,23 +97,26 @@ pub fn listen(public_dir: PathBuf, cache: PathBuf, send: impl Fn(Event)) {
     send(Event::Closed);
 }
 
-fn load(
+fn parse(
     id: &str,
     video: serde_json::Value,
+    transcript: Vec<Line>,
     used: &HashSet<char>,
     public_dir: &Path,
     cache: &Path,
-    library: &mut Library,
-    send: &impl Fn(Event),
-) -> Result<()> {
+) -> Result<Loaded> {
     let video: Video =
         serde_json::from_value(video).context("the resolved video does not fit this version")?;
     let fonts = provision::fonts(&video.fonts, used, public_dir, cache)?;
-    // The picture comes first: decoding long sounds takes a moment.
-    let (windows, fps) = (Mix::cues(&video)?, video.fps);
-    send(Event::Video(Box::new(Loaded { id: id.to_owned(), video, fonts })));
+    Ok(Loaded { id: id.to_owned(), video, fonts, transcript })
+}
+
+/// Sends the picture first: decoding long sounds takes a moment.
+fn show(loaded: Loaded, library: &mut Library, send: &impl Fn(Event)) -> Result<()> {
+    let (id, windows, fps) = (loaded.id.clone(), Mix::cues(&loaded.video)?, loaded.video.fps);
+    send(Event::Video(Box::new(loaded)));
     let mix = Mix::new(windows, fps, library)?;
-    send(Event::Sound { id: id.to_owned(), mix });
+    send(Event::Sound { id, mix });
     Ok(())
 }
 

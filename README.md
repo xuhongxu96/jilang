@@ -61,8 +61,14 @@ file.
 | Home, End           | first or last frame                 |
 | `[` `]`             | slower or faster, at the same pitch |
 | `i` `o`, `x` or Esc | start and end of a loop, no loop    |
+| `t`                 | show or hide the transcript         |
 | ⌘F or `/`           | find a video                        |
 | ⌘E                  | export the open video               |
+
+The transcript on the right lists the scenes and the sentences spoken in them,
+with their times; click one to go there, or the arrow to fold a scene.
+Name the parts of a long scene with `chapter:` and they are listed instead. It comes from the JSON next to the narration, so it also works for
+videos without captions.
 
 Sound sets the pace: when a frame is late, the picture skips ahead instead of
 falling behind.

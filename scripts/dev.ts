@@ -8,7 +8,6 @@ import { statSync, watch } from "node:fs";
 import path from "node:path";
 import { createInterface } from "node:readline";
 import { loadVideo } from "../src/dsl/load-video";
-import { ResolvedVideo } from "../src/dsl/types";
 import { findVideo, listVideos, publicDir, VideoFile } from "./lib/content";
 import { build, exportVideo, spawnStudio } from "./lib/native";
 import { nodeSource, publicPath } from "./lib/node-source";
@@ -44,12 +43,9 @@ const sendList = () =>
 let textsRead = new Set<string>();
 let resolved = "";
 
-const load = async (
-  file: VideoFile,
-  onRead?: (src: string) => void,
-): Promise<ResolvedVideo> => {
+const load = async (file: VideoFile, onRead?: (src: string) => void) => {
   const source = nodeSource((message) => console.warn(`[dev] ${message}`));
-  const { video } = await loadVideo(
+  return loadVideo(
     {
       ...source,
       readText: (src) => {
@@ -59,7 +55,6 @@ const load = async (
     },
     file.yamlFile,
   );
-  return video;
 };
 
 const sendVideo = async (): Promise<void> => {
@@ -69,10 +64,12 @@ const sendVideo = async (): Promise<void> => {
   }
   const read = new Set<string>();
   try {
-    const video = await load(file, (src) => read.add(src.normalize()));
+    const { video, transcript } = await load(file, (src) =>
+      read.add(src.normalize()),
+    );
     if (file === open) {
       resolved = JSON.stringify(video).normalize();
-      send({ type: "video", id: file.id, video });
+      send({ type: "video", id: file.id, video, transcript });
     }
   } catch (err) {
     if (file === open) {
@@ -88,7 +85,7 @@ const exportOpen = async (id: string): Promise<void> => {
   const state = (value: object) => send({ type: "export", id, state: value });
   const output = path.resolve("out", `${id}.mp4`);
   try {
-    const video = await load(findVideo(id));
+    const { video } = await load(findVideo(id));
     await exportVideo(video, output, {}, (frames) =>
       state({ running: [frames, video.durationInFrames] }),
     );

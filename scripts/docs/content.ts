@@ -478,6 +478,8 @@ export const componentKeyDocs: Array<{ key: string; notes: string }> = [
 export const envelopeKeyDocs: Record<string, string> = {
   type: "Which component renders this node. Required.",
   id: "Exposes `<id>.appear` / `<id>.disappear` signals for triggers.",
+  chapter:
+    "Names the part of the video that begins when this node appears, for the transcript in the preview. Not drawn. See Chapters.",
   if:
     "Boolean; `false` drops the node and its subtree before validation. " +
     'Idiomatically a param reference: `if: "${showGlosses}"`.',

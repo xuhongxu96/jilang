@@ -183,6 +183,7 @@ Keys every node accepts, whatever its `type`. Anything else on the node is a typ
 | --- | --- |
 | `type` | Which component renders this node. Required. |
 | `id` | Exposes `<id>.appear` / `<id>.disappear` signals for triggers. |
+| `chapter` | Names the part of the video that begins when this node appears, for the transcript in the preview. Not drawn. See Chapters. |
 | `if` | Boolean; `false` drops the node and its subtree before validation. Idiomatically a param reference: `if: "${showGlosses}"`. |
 | `class` | Style class list — `"chip chipBig"` or `[chip, chipBig]`, later wins. |
 | `style` | Inline style map; the last cascade layer (wins over classes). |
@@ -193,6 +194,20 @@ Keys every node accepts, whatever its `type`. Anything else on the node is a typ
 | `children` | Child nodes — only on container components. |
 
 <!-- /generated -->
+
+### Chapters
+
+The transcript in the preview lists the scenes and the sentences spoken in them. When one scene holds a whole lesson, name its parts with `chapter:`; they are then listed instead of the scene. A chapter begins when its node appears and lasts until the next chapter or scene. What comes before the first one stays under the scene's `id`.
+
+```yaml
+scenes:
+  - id: lesson
+    children:
+      - { use: opening, chapter: Opening, until: 70s }
+      - { use: tones, chapter: The four tones, at: 70s }
+```
+
+It works on nodes at any depth, and changes nothing in the picture or the export.
 
 ## Templates & repetition
 

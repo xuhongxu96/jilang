@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 import { parseCaptionSidecar } from "../src/dsl/caption-sidecar";
 import { ResolvedNode } from "../src/dsl/types";
 import { interpolateVolume } from "../src/engine/volume";
-import { firstNode, resolveInline } from "./helpers";
+import { firstNode, loadInline, resolveInline } from "./helpers";
 
 const startFrames = (node: ResolvedNode) =>
   node.animations.map((animation) => animation.startFrame);
@@ -30,6 +30,44 @@ describe("caption sidecar", () => {
     assert.equal(captions[0].sentence, 1);
     assert.equal(captions[0].sentenceId, "sentence-a");
     assert.equal(captions.map(({ text }) => text).join(""), "大 plus 大。");
+  });
+});
+
+describe("transcript", () => {
+  it("has a line per spoken sentence, without a caption track", async () => {
+    const { transcript } = await loadInline({
+      video: `
+fps: 30
+tracks: [{ type: audio, id: narration, src: narration.mp3, offset: 1s }]
+scenes: [{ duration: 10s }]
+`,
+    });
+    assert.equal(transcript[0].text, "Why do we say 真好看啊？");
+    assert.equal(transcript[0].frame, 45);
+    assert.equal(
+      new Set(transcript.map(({ text }) => text)).size,
+      transcript.length,
+    );
+  });
+});
+
+describe("chapters", () => {
+  it("name the node they are on, also through use", async () => {
+    const video = await resolveInline({
+      video: `
+elements:
+  part: { type: column, children: [ { type: text, text: hi } ] }
+scenes:
+  - duration: 4s
+    children:
+      - { use: part, chapter: Opening, until: 2s }
+      - { use: part, at: 2s }
+`,
+    });
+    const [first, second] = video.scenes[0].children;
+    assert.equal(first.chapter, "Opening");
+    assert.ok(!("chapter" in first.props));
+    assert.ok(!("chapter" in second));
   });
 });
 

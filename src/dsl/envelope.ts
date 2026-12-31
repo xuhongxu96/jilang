@@ -6,6 +6,7 @@ import { RawNode } from "./types";
 export const ENVELOPE_KEYS = new Set([
   "type",
   "id",
+  "chapter",
   "if",
   "class",
   "style",

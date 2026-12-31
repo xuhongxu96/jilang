@@ -82,6 +82,8 @@ pub struct Node {
     pub props: BTreeMap<String, Value>,
     pub animations: Vec<Animation>,
     pub children: Vec<Node>,
+    /// Names the part of the video that begins with this node.
+    pub chapter: Option<String>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]

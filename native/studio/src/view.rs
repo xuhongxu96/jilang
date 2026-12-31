@@ -7,11 +7,17 @@ use crate::{
     app::{Action, App, Project},
     link::ExportState,
     pen::{Label, Pen, colors},
+    player::SPEEDS,
+    transcript,
 };
 
 const SIDEBAR: f32 = 230.0;
 const BAR: f32 = 48.0;
 const PAD: f32 = 10.0;
+/// A bar at least this wide has room for a button per speed.
+const WIDE_BAR: f32 = 950.0;
+/// Narrower windows have no room for the transcript.
+const WIDE_WINDOW: f32 = 1000.0;
 /// The height of one video in the list.
 pub const ITEM: f32 = 28.0;
 
@@ -21,6 +27,8 @@ pub struct Layout {
     pub stage: Rect,
     pub list: Rect,
     pub timeline: Rect,
+    /// Empty when it is closed.
+    pub transcript: Rect,
 }
 
 type Zones = Vec<(Rect, Action)>;
@@ -30,8 +38,12 @@ pub fn draw(app: &App, canvas: &Canvas, (width, height): (f32, f32)) -> Result<(
     canvas.clear(colors::BACKGROUND);
     let timeline_height = app.project.as_ref().map_or(0.0, |p| p.timeline.height());
     let bottom = height - timeline_height;
+    let side = Rect::new(width - PAD - transcript::WIDTH, PAD, width - PAD, bottom - BAR);
+    let transcript = if app.shows_transcript && width >= WIDE_WINDOW { side } else { Rect::default() };
+    let right = if transcript.is_empty() { width } else { transcript.left };
     let layout = Layout {
-        stage: Rect::new(SIDEBAR + PAD, PAD, width - PAD, bottom - BAR),
+        stage: Rect::new(SIDEBAR + PAD, PAD, right - PAD, bottom - BAR),
+        transcript,
         list: Rect::new(0.0, BAR, SIDEBAR, bottom),
         timeline: Rect::new(PAD, bottom, width - PAD, height),
     };
@@ -39,6 +51,9 @@ pub fn draw(app: &App, canvas: &Canvas, (width, height): (f32, f32)) -> Result<(
     if let Some(project) = &app.project {
         let frame = app.player.frame();
         picture(project, &pen, layout.stage, frame)?;
+        if !layout.transcript.is_empty() {
+            project.transcript.draw(&mut pen, layout.transcript, frame);
+        }
         transport(app, project, &mut pen, Rect::new(SIDEBAR, bottom - BAR, width, bottom), frame);
         pen.fill(Rect::new(0.0, bottom, width, height), 0.0, colors::PANEL);
         project.timeline.draw(&mut pen, layout.timeline, frame, project.range);
@@ -125,11 +140,20 @@ fn transport(app: &App, project: &Project, pen: &mut Pen<Action>, bar: Rect, fra
     let time = format!("{} / {}  ·  {frame}", clock(frame), clock(project.renderer.frames));
     pen.label(&time, place(170.0), &Label { align: TextAlign::Center, ..Label::default() });
     let speed = app.player.speed();
-    pen.button(&format!("{speed}×"), place(48.0), speed != 1.0, Action::Speed(0));
+    if bar.width() >= WIDE_BAR {
+        let group = place(SPEEDS.len() as f32 * 40.0);
+        pen.choice(group, SPEEDS.map(|s| (format!("{s}×"), s == speed, Action::Speed(s))));
+    } else {
+        let next = SPEEDS.iter().position(|s| *s == speed).map_or(0, |i| (i + 1) % SPEEDS.len());
+        pen.button(&format!("{speed}×"), place(48.0), speed != 1.0, Action::Speed(SPEEDS[next]));
+    }
     pen.button("Loop from", place(74.0), project.range.is_some(), Action::RangeStart);
     pen.button("Loop to", place(62.0), project.range.is_some(), Action::RangeEnd);
     if project.range.is_some() {
         pen.button("Clear", place(50.0), false, Action::RangeClear);
+    }
+    if bar.width() + SIDEBAR >= WIDE_WINDOW {
+        pen.button("Transcript", place(78.0), app.shows_transcript, Action::Transcript);
     }
 
     let mut export = Rect::from_xywh(bar.right - PAD - 84.0, top, 84.0, height);

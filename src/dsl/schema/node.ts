@@ -17,6 +17,11 @@ export const zNode: z.ZodType<RawNode, unknown> = z.looseObject({
       "ids must start with a letter and contain only letters, digits, - and _",
     )
     .optional(),
+  chapter: z
+    .string()
+    .trim()
+    .min(1, "must be a name, not empty text")
+    .optional(),
   // Validated after ${param} substitution, so it must already be a boolean
   // (typically written as if: "${someBooleanParam}").
   if: z.boolean().optional(),

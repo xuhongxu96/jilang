@@ -170,6 +170,7 @@ export const createNodeBuilder = (
         staggerOffset,
       ),
       children,
+      ...(raw.chapter ? { chapter: raw.chapter } : {}),
     };
   };
   return buildNode;

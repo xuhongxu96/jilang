@@ -101,6 +101,20 @@ impl<'a, A> Pen<'a, A> {
         paragraph.height()
     }
 
+    /// Buttons side by side, for values of which one is active.
+    pub fn choice<const N: usize>(&mut self, group: Rect, buttons: [(String, bool, A); N]) {
+        self.fill(group, 6.0, colors::RAISED);
+        let width = group.width() / N as f32;
+        for (i, (text, active, action)) in buttons.into_iter().enumerate() {
+            let rect = Rect::from_xywh(group.left + i as f32 * width, group.top, width, group.height());
+            if active || self.hovers(rect) {
+                self.fill(rect, 6.0, if active { colors::ACCENT } else { colors::HOVER });
+            }
+            self.label(&text, rect, &Label { align: TextAlign::Center, ..Label::default() });
+            self.zone(rect, action);
+        }
+    }
+
     pub fn button(&mut self, text: &str, rect: Rect, active: bool, action: A) {
         let color = match (active, self.hovers(rect)) {
             (true, _) => colors::ACCENT,

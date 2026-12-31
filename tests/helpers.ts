@@ -13,11 +13,11 @@ export interface InlineVideo {
 
 // Resolves an inline YAML. `narration.mp3` is the only media with captions,
 // and every media file is ten seconds long.
-export const resolveInline = async ({
+export const loadInline = async ({
   video,
   includes = {},
   params,
-}: InlineVideo): Promise<ResolvedVideo> => {
+}: InlineVideo) => {
   const files: Record<string, string> = {
     ...includes,
     [YAML_FILE]: video,
@@ -28,8 +28,12 @@ export const resolveInline = async ({
     mediaDuration: async () => 10,
     warn: () => {},
   };
-  return (await loadVideo(source, YAML_FILE, params)).video;
+  return loadVideo(source, YAML_FILE, params);
 };
+
+export const resolveInline = async (
+  input: InlineVideo,
+): Promise<ResolvedVideo> => (await loadInline(input)).video;
 
 export const firstNode = (video: ResolvedVideo): ResolvedNode =>
   video.scenes[0].children[0];

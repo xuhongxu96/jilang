@@ -73,6 +73,7 @@ export interface RawAnimation {
 export interface RawNode {
   type: string;
   id?: string;
+  chapter?: string; // names the part of the video that begins with this node
   // Conditional include — usually written as if: "${someBooleanParam}";
   // nodes with if === false are dropped during parsing.
   if?: boolean;
@@ -151,7 +152,7 @@ export interface RawCaptionsTrack {
   colors?: Record<string, string>;
 }
 
-type RawTrack = RawAudioTrack | RawCaptionsTrack;
+export type RawTrack = RawAudioTrack | RawCaptionsTrack;
 
 export type FontSpec =
   | { google: string; weights?: string[] }
@@ -231,6 +232,7 @@ export interface ResolvedNode {
   props: Record<string, unknown>;
   animations: ResolvedAnimation[];
   children: ResolvedNode[];
+  chapter?: string;
 }
 
 export interface ResolvedTransition {

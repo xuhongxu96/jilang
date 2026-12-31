@@ -24,6 +24,7 @@ use crate::{
     player::{Player, SPEEDS},
     screen::Screen,
     timeline::Timeline,
+    transcript::Transcript,
     view::{self, Layout},
 };
 
@@ -35,10 +36,15 @@ pub enum Action {
     Step(i32),
     Seek(i32),
     Scrub,
-    Speed(i32),
+    /// Plays at this speed, or normally again if it is already set.
+    Speed(f64),
+    Faster(i32),
     RangeStart,
     RangeEnd,
     RangeClear,
+    Transcript,
+    /// Opens or closes a scene in the transcript.
+    Fold(usize),
     Export,
     Reveal(String),
     Nothing,
@@ -48,6 +54,7 @@ pub struct Project {
     pub id: String,
     pub renderer: Renderer,
     pub timeline: Timeline,
+    pub transcript: Transcript,
     /// Frames that playback repeats.
     pub range: Option<(i32, i32)>,
 }
@@ -59,6 +66,8 @@ pub struct App {
     pub composing: String,
     pub searching: bool,
     pub list_offset: f32,
+    /// Whether the transcript is open.
+    pub shows_transcript: bool,
     /// The video asked for; its project follows a moment later.
     pub wanted: Option<String>,
     pub project: Option<Project>,
@@ -85,6 +94,7 @@ impl App {
             composing: String::new(),
             searching: false,
             list_offset: 0.0,
+            shows_transcript: true,
             wanted: None,
             project: None,
             error: None,
@@ -120,12 +130,13 @@ impl App {
     }
 
     fn show(&mut self, loaded: Loaded) -> Result<()> {
-        let Loaded { id, video, fonts } = loaded;
+        let Loaded { id, video, fonts, transcript } = loaded;
         if self.wanted.as_ref().is_some_and(|wanted| *wanted != id) {
             return Ok(());
         }
         let renderer = Renderer::new(&video, self.files.clone(), self.font_book(fonts)?)?;
         let mut timeline = Timeline::new(&video);
+        let mut transcript = Transcript::new(transcript, &video);
         let last = renderer.frames - 1;
         let old = self.project.take().filter(|p| p.id == id);
         let range = old.as_ref().and_then(|p| p.range).filter(|(_, to)| *to <= renderer.frames);
@@ -134,6 +145,7 @@ impl App {
         match old {
             Some(old) => {
                 timeline.keep_view(&old.timeline);
+                transcript.keep_view(&old.transcript);
                 if frame > last {
                     self.player.seek(last);
                 }
@@ -150,7 +162,7 @@ impl App {
             }
         }
         self.pace = Pacer::default();
-        self.project = Some(Project { id, renderer, timeline, range });
+        self.project = Some(Project { id, renderer, timeline, transcript, range });
         self.apply_range();
         self.error = None;
         Ok(())
@@ -227,10 +239,12 @@ impl App {
                 self.scrubbing = true;
                 self.scrub();
             }
-            Action::Speed(by) => {
+            Action::Speed(speed) => {
+                self.player.set_speed(if speed == self.player.speed() { 1.0 } else { speed });
+            }
+            Action::Faster(by) => {
                 let now = SPEEDS.iter().position(|s| *s == self.player.speed()).unwrap_or(2) as i32;
-                let next = if by == 0 { (now + 1) % SPEEDS.len() as i32 } else { now + by };
-                self.player.set_speed(SPEEDS[next.clamp(0, SPEEDS.len() as i32 - 1) as usize]);
+                self.player.set_speed(SPEEDS[(now + by).clamp(0, SPEEDS.len() as i32 - 1) as usize]);
             }
             Action::RangeStart | Action::RangeEnd | Action::RangeClear => {
                 if let Some(project) = &mut self.project {
@@ -242,6 +256,12 @@ impl App {
                     };
                 }
                 self.apply_range();
+            }
+            Action::Transcript => self.shows_transcript = !self.shows_transcript,
+            Action::Fold(scene) => {
+                if let Some(project) = &mut self.project {
+                    project.transcript.fold(scene, self.layout.transcript);
+                }
             }
             Action::Export => {
                 if let Some(project) = &self.project
@@ -286,6 +306,10 @@ impl App {
             let height = self.found().len() as f32 * view::ITEM;
             let most = (height - self.layout.list.height()).max(0.0);
             self.list_offset = (self.list_offset - dy).clamp(0.0, most);
+        } else if pen::inside(&self.layout.transcript, self.mouse)
+            && let Some(project) = &mut self.project
+        {
+            project.transcript.scroll(dy, self.layout.transcript);
         } else if pen::inside(&self.layout.timeline, self.mouse)
             && let Some(project) = &mut self.project
         {
@@ -345,8 +369,9 @@ impl App {
                 "i" => Action::RangeStart,
                 "o" => Action::RangeEnd,
                 "x" => Action::RangeClear,
-                "[" => Action::Speed(-1),
-                "]" => Action::Speed(1),
+                "[" => Action::Faster(-1),
+                "]" => Action::Faster(1),
+                "t" => Action::Transcript,
                 "/" => Action::Search,
                 _ => return,
             },
@@ -362,11 +387,15 @@ impl App {
             screen.set_quality(self.pace.start(&self.player, project, self.scrubbing));
         }
         let scale = screen.scale();
-        if self.player.is_playing()
-            && !self.scrubbing
-            && let Some(project) = &mut self.project
-        {
-            project.timeline.follow(self.player.frame(), self.layout.timeline);
+        if let Some(project) = &mut self.project {
+            let frame = self.player.frame();
+            if self.player.is_playing() && !self.scrubbing {
+                project.timeline.follow(frame, self.layout.timeline);
+            }
+            // Someone who is reading it wants it to stay where it is.
+            if !pen::inside(&self.layout.transcript, self.mouse) {
+                project.transcript.follow(frame, self.layout.transcript);
+            }
         }
         let mut drawn = None;
         let result = screen.draw(|canvas| {

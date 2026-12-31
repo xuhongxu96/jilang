@@ -10,6 +10,7 @@ mod player;
 mod screen;
 mod stretch;
 mod timeline;
+mod transcript;
 mod view;
 
 use std::{path::PathBuf, thread};
