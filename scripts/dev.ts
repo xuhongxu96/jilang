@@ -4,15 +4,18 @@
 // Without a name the most recently edited video opens.
 
 import { spawn } from "node:child_process";
-import { statSync, watch } from "node:fs";
+import { existsSync, statSync, watch } from "node:fs";
 import path from "node:path";
 import { createInterface } from "node:readline";
 import { loadVideo } from "../src/dsl/load-video";
 import { findVideo, listVideos, publicDir, VideoFile } from "./lib/content";
+import { createMeasurer } from "./lib/durations";
 import { build, exportVideo, spawnStudio } from "./lib/native";
 import { nodeSource, publicPath } from "./lib/node-source";
 
 const DEBOUNCE_MS = 20;
+const MEASURE_DELAY_MS = 1000;
+const LIST_DELAY_MS = 200;
 
 type StudioRequest =
   | { type: "open"; id: string }
@@ -29,14 +32,60 @@ let open: VideoFile | undefined = wanted
 
 build("jilang-studio", "jilang-export");
 const studio = spawnStudio();
+// A message may still be on its way when the window closes.
+studio.stdin.on("error", () => {});
 const send = (message: object) =>
   studio.stdin.write(`${JSON.stringify(message)}\n`);
+
+// Editors often replace a file when they save it, which makes it look new; the
+// folder of the video keeps its date.
+const createdAt = ({ yamlFile }: VideoFile) => {
+  const file = publicPath(yamlFile);
+  const { birthtimeMs } = statSync(file);
+  return path.dirname(yamlFile) === "videos"
+    ? birthtimeMs
+    : Math.min(birthtimeMs, statSync(path.dirname(file)).birthtimeMs);
+};
+
+// Local time, e.g. 2026-03-09 18:05.
+const dateFormat = new Intl.DateTimeFormat("sv-SE", {
+  dateStyle: "short",
+  timeStyle: "short",
+});
+const date = (ms: number) => ({ ms, text: dateFormat.format(ms) });
+
+const byName = new Intl.Collator("zh", { numeric: true });
+const seconds = new Map<string, number>();
 
 const sendList = () =>
   send({
     type: "videos",
-    videos: videos.map(({ id, yamlFile }) => ({ id, file: yamlFile })),
+    videos: videos
+      .filter(({ yamlFile }) => existsSync(publicPath(yamlFile)))
+      .sort((a, b) => byName.compare(a.id, b.id))
+      .map((file) => ({
+        id: file.id,
+        file: file.yamlFile,
+        created: date(createdAt(file)),
+        edited: date(editedAt(file)),
+        seconds: seconds.get(file.yamlFile),
+      })),
   });
+
+let listTimer: NodeJS.Timeout | undefined;
+const setSeconds = (yamlFile: string, value: number): void => {
+  if (seconds.get(yamlFile) !== value) {
+    seconds.set(yamlFile, value);
+    // Many arrive at once.
+    listTimer ??= setTimeout(() => {
+      listTimer = undefined;
+      sendList();
+    }, LIST_DELAY_MS);
+  }
+};
+const measure = createMeasurer((measured) =>
+  setSeconds(measured.yamlFile, measured.seconds),
+);
 
 // What the open video was made from: texts that were read, and its JSON, which
 // names every other file it uses.
@@ -70,6 +119,7 @@ const sendVideo = async (): Promise<void> => {
     if (file === open) {
       resolved = JSON.stringify(video).normalize();
       send({ type: "video", id: file.id, video, transcript });
+      setSeconds(file.yamlFile, video.durationInFrames / video.fps);
     }
   } catch (err) {
     if (file === open) {
@@ -111,6 +161,7 @@ createInterface(studio.stdout).on("line", (line) => {
   }
 });
 
+let measureTimer: NodeJS.Timeout | undefined;
 let changed = new Set<string>();
 const update = async (): Promise<void> => {
   const files = [...changed];
@@ -121,6 +172,8 @@ const update = async (): Promise<void> => {
   if (files.some((file) => /^videos\/.*\.ya?ml$/.test(file))) {
     videos = listVideos();
     sendList();
+    clearTimeout(measureTimer);
+    measureTimer = setTimeout(measure, MEASURE_DELAY_MS);
   }
 };
 
@@ -139,4 +192,4 @@ for (const signal of ["SIGINT", "SIGTERM"] as const) {
 studio.on("exit", (code) => process.exit(code ?? 0));
 
 sendList();
-void sendVideo();
+void sendVideo().then(measure);

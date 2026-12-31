@@ -10,7 +10,7 @@ import { ResolvedVideo } from "../../src/dsl/types";
 import { publicDir } from "./content";
 
 const nativeDir = path.resolve(import.meta.dirname, "../../native");
-const cacheDir = path.resolve(".cache");
+export const cacheDir = path.resolve(".cache");
 
 // Where rustup and Homebrew put cargo, which is often not on the PATH.
 const cargoPath = [

@@ -9,17 +9,19 @@ use crate::{
     pen::{Label, Pen, colors},
     player::SPEEDS,
     transcript,
+    videos::Key,
 };
 
-const SIDEBAR: f32 = 230.0;
+const SIDEBAR: f32 = 260.0;
 const BAR: f32 = 48.0;
 const PAD: f32 = 10.0;
+const SORT: f32 = 24.0;
 /// A bar at least this wide has room for a button per speed.
 const WIDE_BAR: f32 = 950.0;
 /// Narrower windows have no room for the transcript.
-const WIDE_WINDOW: f32 = 1000.0;
+const WIDE_WINDOW: f32 = 1030.0;
 /// The height of one video in the list.
-pub const ITEM: f32 = 28.0;
+pub const ITEM: f32 = 42.0;
 
 #[derive(Default)]
 pub struct Layout {
@@ -44,7 +46,7 @@ pub fn draw(app: &App, canvas: &Canvas, (width, height): (f32, f32)) -> Result<(
     let layout = Layout {
         stage: Rect::new(SIDEBAR + PAD, PAD, right - PAD, bottom - BAR),
         transcript,
-        list: Rect::new(0.0, BAR, SIDEBAR, bottom),
+        list: Rect::new(0.0, BAR + SORT + 8.0, SIDEBAR, bottom),
         timeline: Rect::new(PAD, bottom, width - PAD, height),
     };
     sidebar(app, &mut pen, layout.list);
@@ -89,14 +91,32 @@ fn sidebar(app: &App, pen: &mut Pen<Action>, list: Rect) {
         if open || pen.hovers(item) {
             pen.fill(item, 6.0, if open { colors::HOVER } else { colors::RAISED });
         }
-        let text = Rect::new(item.left + 8.0, item.top, item.right - 6.0, item.bottom);
+        let line = |top: f32, bottom: f32| {
+            Rect::new(item.left + 8.0, item.top + top, item.right - 8.0, item.top + bottom)
+        };
+        let small = Label { size: 11.0, color: colors::DIM, ..Label::default() };
+        pen.label(app.order.date(&video), line(21.0, 37.0), &small);
+        let mut text = line(3.0, 22.0);
+        if let Some(seconds) = video.seconds {
+            let length = format!("{}:{:02}", seconds as i32 / 60, seconds as i32 % 60);
+            let label = Label { color: colors::DIM, align: TextAlign::Right, ..Label::default() };
+            pen.label(&length, text, &label);
+            text.right -= if seconds < 600.0 { 34.0 } else { 42.0 };
+        }
         pen.label(&video.id, text, &Label { size: 13.0, bold: open, ..Label::default() });
         pen.zone(item, Action::Open(video.id));
     }
     pen.canvas.restore();
-    // Items scrolled behind the search field must not take its clicks.
+    // Items scrolled behind the controls must not take its clicks.
     pen.zone(Rect::new(0.0, 0.0, list.right, list.top), Action::Nothing);
     pen.zone(field, Action::Search);
+    let arrow = if app.order.descending { "↓" } else { "↑" };
+    let keys = Key::ALL.map(|key| {
+        let active = key == app.order.key;
+        let text = if active { format!("{} {arrow}", key.label()) } else { key.label().to_owned() };
+        (text, active, Action::Sort(key))
+    });
+    pen.choice(Rect::from_xywh(PAD, BAR, list.right - 2.0 * PAD, SORT), keys);
 }
 
 /// The size of the picture on the stage, relative to the video's.

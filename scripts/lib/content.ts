@@ -39,8 +39,8 @@ const fallbackId = (file: string) =>
     .replace(/\.ya?ml$/, "")
     .replace(/[^a-zA-Z0-9-]/g, "-");
 
-const readVideo = (file: string): VideoFile => {
-  const yamlFile = path.relative(publicDir, file).split(path.sep).join("/");
+const readVideo = (yamlFile: string): VideoFile => {
+  const file = path.join(publicDir, yamlFile);
   let doc: VideoFile["doc"] = null;
   try {
     doc = YAML.parse(readFileSync(file, "utf8"));
@@ -56,8 +56,8 @@ const readVideo = (file: string): VideoFile => {
   };
 };
 
-// Every YAML below videos/, in a stable order.
-export const listVideos = (): VideoFile[] => {
+// The path of every YAML below videos/, in a stable order.
+export const listYamlFiles = (): string[] => {
   const walk = (dir: string): string[] =>
     readdirSync(dir, { withFileTypes: true })
       .sort((a, b) => a.name.localeCompare(b.name))
@@ -68,8 +68,13 @@ export const listVideos = (): VideoFile[] => {
         }
         return /\.ya?ml$/.test(entry.name) ? [file] : [];
       });
-  return existsSync(videosDir) ? walk(videosDir).map(readVideo) : [];
+  const files = existsSync(videosDir) ? walk(videosDir) : [];
+  return files.map((file) =>
+    path.relative(publicDir, file).split(path.sep).join("/"),
+  );
 };
+
+export const listVideos = (): VideoFile[] => listYamlFiles().map(readVideo);
 
 // A video by id or by YAML path.
 export const findVideo = (name: string): VideoFile => {

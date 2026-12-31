@@ -17,13 +17,7 @@ use jilang_core::{
 use serde::Deserialize;
 use serde_json::json;
 
-use crate::transcript::Line;
-
-#[derive(Debug, Clone, Deserialize)]
-pub struct Entry {
-    pub id: String,
-    pub file: String,
-}
+use crate::{transcript::Line, videos::Entry};
 
 #[derive(Deserialize)]
 #[serde(tag = "type", rename_all = "lowercase")]

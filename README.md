@@ -65,6 +65,11 @@ file.
 | ⌘F or `/`           | find a video                        |
 | ⌘E                  | export the open video               |
 
+The list on the left starts with the video that was edited last. Click another
+order to sort by it, and click it again to turn it around. The lengths of new
+videos appear after a moment. The date is that of the last edit, or of the
+creation when sorting by it.
+
 The transcript on the right lists the scenes and the sentences spoken in them,
 with their times; click one to go there, or the arrow to fold a scene.
 Name the parts of a long scene with `chapter:` and they are listed instead. It comes from the JSON next to the narration, so it also works for

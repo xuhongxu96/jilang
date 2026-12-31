@@ -18,13 +18,14 @@ use winit::{
 };
 
 use crate::{
-    link::{self, Entry, Event, ExportState, Loaded},
+    link::{self, Event, ExportState, Loaded},
     pacer::Pacer,
     pen,
     player::{Player, SPEEDS},
     screen::Screen,
     timeline::Timeline,
     transcript::Transcript,
+    videos::{Entry, Key as SortKey, Order},
     view::{self, Layout},
 };
 
@@ -32,6 +33,8 @@ use crate::{
 pub enum Action {
     Open(String),
     Search,
+    /// Sorts the videos by this, or the other way around if they already are.
+    Sort(SortKey),
     PlayPause,
     Step(i32),
     Seek(i32),
@@ -60,7 +63,9 @@ pub struct Project {
 }
 
 pub struct App {
+    /// In the order of their names.
     pub videos: Vec<Entry>,
+    pub order: Order,
     pub search: String,
     /// Text that an input method is still composing.
     pub composing: String,
@@ -90,6 +95,7 @@ impl App {
     pub fn new(files: Rc<Files>) -> Self {
         Self {
             videos: Vec::new(),
+            order: Order::default(),
             search: String::new(),
             composing: String::new(),
             searching: false,
@@ -113,14 +119,17 @@ impl App {
         }
     }
 
-    /// Videos whose id or path contains every word of the search.
+    /// Videos whose id or path contains every word of the search, in the
+    /// chosen order.
     pub fn found(&self) -> Vec<Entry> {
         let words: Vec<String> = self.search.to_lowercase().split_whitespace().map(String::from).collect();
         let matches = |v: &&Entry| {
             let text = format!("{} {}", v.id, v.file).to_lowercase();
             words.iter().all(|w| text.contains(w))
         };
-        self.videos.iter().filter(matches).cloned().collect()
+        let mut found: Vec<Entry> = self.videos.iter().filter(matches).cloned().collect();
+        self.order.sort(&mut found);
+        found
     }
 
     fn redraw(&self) {
@@ -228,6 +237,10 @@ impl App {
                 self.wanted = Some(id);
             }
             Action::Search => self.set_searching(true),
+            Action::Sort(key) => {
+                self.order = self.order.choose(key);
+                self.list_offset = 0.0;
+            }
             Action::PlayPause if self.player.is_playing() => self.player.pause(),
             Action::PlayPause => self.player.play(),
             Action::Step(by) => {

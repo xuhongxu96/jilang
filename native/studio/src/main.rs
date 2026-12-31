@@ -11,6 +11,7 @@ mod screen;
 mod stretch;
 mod timeline;
 mod transcript;
+mod videos;
 mod view;
 
 use std::{path::PathBuf, thread};
