@@ -21,7 +21,9 @@ scenes:
       - { type: text, text: 呀, class: chipBig, style: { color: "#C73E2E" } }
 ```
 
-Any camelCase CSS property passes through unchanged (e.g. `zIndex`, `gridAutoRows`, `letterSpacing`) — the friendly keys below are sugar, not a fence.
+The CSS properties [listed below](#css-properties) work under their camelCase names (e.g. `zIndex`, `gridAutoRows`, `letterSpacing`); the friendly keys are sugar on top. Numbers are pixels where CSS wants a length. An unknown key is an error, so typos do not go unnoticed.
+
+A shorthand replaces the longhands before it: `padding` on a node wins over `paddingTop` from its class.
 
 ## Inherited keys
 
@@ -129,7 +131,7 @@ These ride the style cascade (so they inherit and live in classes) but are pluck
 
 ## Fonts
 
-The `fonts:` block declares aliases; styles reference them with `font: <alias>` (the engine gates rendering until they're loaded — the only `delayRender` in the pipeline).
+The `fonts:` block declares aliases; styles reference them with `font: <alias>`.
 
 ```yaml
 fonts:
@@ -140,12 +142,14 @@ fonts:
   hanMedium: { file: fonts/NotoSansSC-Medium.woff2, family: NotoHan, weight: 500 }
 ```
 
-Google fonts come from a static allowlist, because webpack needs static imports:
+Any [Google font](https://fonts.google.com) works. It is downloaded on first use and kept in `.cache`. List the `weights` you use; without them all nine are requested, which fails for fonts that have fewer.
 
-<!-- generated: google-fonts -->
+## CSS properties
 
-`Inter`, `Montserrat`, `Noto Sans SC`, `Noto Sans TC`, `Noto Serif SC`, `Poppins`, `Roboto`
+Lengths take `px`, `%`, `em`, `rem`, `vw`, `vh`, `vmin`, `vmax` and `calc()`, which may mix `%` and `px` in sizes and positions. Backgrounds and masks take colors and linear, radial and conic gradients; for pictures, put an `image` node behind the others. `backgroundClip: text` with `color: transparent` fills letters with a gradient. `transform` includes `perspective()`, `rotateX()` and `rotateY()`.
+
+<!-- generated: css-keys -->
+
+`MozOsxFontSmoothing` `WebkitBackdropFilter` `WebkitBackgroundClip` `WebkitFontSmoothing` `WebkitLineClamp` `WebkitMask` `WebkitMaskImage` `WebkitTextFillColor` `WebkitTextStroke` `WebkitTextStrokeColor` `WebkitTextStrokeWidth` `WebkitUserSelect` `alignContent` `alignItems` `alignSelf` `aspectRatio` `backdropFilter` `background` `backgroundClip` `backgroundColor` `backgroundImage` `backgroundPosition` `backgroundPositionX` `backgroundPositionY` `backgroundRepeat` `backgroundSize` `blockSize` `border` `borderBottom` `borderBottomColor` `borderBottomLeftRadius` `borderBottomRightRadius` `borderBottomStyle` `borderBottomWidth` `borderColor` `borderEndEndRadius` `borderEndStartRadius` `borderLeft` `borderLeftColor` `borderLeftStyle` `borderLeftWidth` `borderRadius` `borderRight` `borderRightColor` `borderRightStyle` `borderRightWidth` `borderStartEndRadius` `borderStartStartRadius` `borderStyle` `borderTop` `borderTopColor` `borderTopLeftRadius` `borderTopRightRadius` `borderTopStyle` `borderTopWidth` `borderWidth` `bottom` `boxShadow` `boxSizing` `clipPath` `color` `columnGap` `cursor` `display` `filter` `flex` `flexBasis` `flexDirection` `flexFlow` `flexGrow` `flexShrink` `flexWrap` `fontFamily` `fontFeatureSettings` `fontKerning` `fontSize` `fontStyle` `fontVariant` `fontVariantCaps` `fontVariantLigatures` `fontVariantNumeric` `fontWeight` `gap` `gridArea` `gridAutoColumns` `gridAutoFlow` `gridAutoRows` `gridColumn` `gridColumnEnd` `gridColumnStart` `gridRow` `gridRowEnd` `gridRowStart` `gridTemplate` `gridTemplateAreas` `gridTemplateColumns` `gridTemplateRows` `height` `inlineSize` `inset` `insetBlock` `insetBlockEnd` `insetBlockStart` `insetInline` `insetInlineEnd` `insetInlineStart` `isolation` `justifyContent` `justifyItems` `justifySelf` `left` `letterSpacing` `lineClamp` `lineHeight` `margin` `marginBlock` `marginBlockEnd` `marginBlockStart` `marginBottom` `marginInline` `marginInlineEnd` `marginInlineStart` `marginLeft` `marginRight` `marginTop` `mask` `maskImage` `maxHeight` `maxWidth` `minHeight` `minWidth` `mixBlendMode` `objectFit` `objectPosition` `opacity` `order` `outline` `outlineColor` `outlineOffset` `outlineStyle` `outlineWidth` `overflow` `overflowWrap` `overflowX` `overflowY` `padding` `paddingBlock` `paddingBlockEnd` `paddingBlockStart` `paddingBottom` `paddingInline` `paddingInlineEnd` `paddingInlineStart` `paddingLeft` `paddingRight` `paddingTop` `paintOrder` `placeContent` `placeItems` `placeSelf` `pointerEvents` `position` `right` `rotate` `rowGap` `scale` `textAlign` `textDecoration` `textDecorationColor` `textDecorationLine` `textDecorationStyle` `textDecorationThickness` `textIndent` `textOverflow` `textRendering` `textShadow` `textTransform` `textUnderlineOffset` `textWrap` `top` `transform` `transformOrigin` `translate` `userSelect` `visibility` `whiteSpace` `width` `willChange` `wordSpacing` `wordWrap` `zIndex`
 
 <!-- /generated -->
-
-For anything else, drop a file in `public/` and use `{ file: … }`.

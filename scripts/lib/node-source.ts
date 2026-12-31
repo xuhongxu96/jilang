@@ -1,4 +1,4 @@
-// Loads videos from disk, so scripts see exactly what the Studio resolves.
+// Loads videos from disk, so every script sees what the studio shows.
 
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -22,21 +22,3 @@ export const nodeSource = (warn: (message: string) => void): VideoSource => ({
   },
   warn,
 });
-
-// Accepts what people paste on the command line: a public-relative path, or a
-// file system path that points into the content directory.
-export const toYamlFile = (argument: string): string => {
-  const inPublic = path.relative(publicDir, path.resolve(argument));
-  const candidates = [
-    inPublic,
-    argument,
-    argument.replace(/^(\.\/)?public\//, ""),
-  ];
-  const found = candidates.find(
-    (file) => !file.startsWith("..") && existsSync(publicPath(file)),
-  );
-  if (!found) {
-    throw new Error(`${argument}: not found in ${publicDir}`);
-  }
-  return found.split(path.sep).join("/");
-};

@@ -70,3 +70,24 @@ export const listVideos = (): VideoFile[] => {
       });
   return existsSync(videosDir) ? walk(videosDir).map(readVideo) : [];
 };
+
+// A video by id or by YAML path.
+export const findVideo = (name: string): VideoFile => {
+  const videos = listVideos();
+  const paths = [
+    name.replace(/^(\.\/)?public\//, ""),
+    path.relative(publicDir, path.resolve(name)),
+  ];
+  const found = videos.find(
+    ({ id, yamlFile }) => id === name || paths.includes(yamlFile),
+  );
+  if (!found) {
+    const similar = videos.filter(({ id }) => id.includes(name));
+    const hint =
+      similar.length > 0
+        ? ` — did you mean ${similar.map(({ id }) => id).join(", ")}?`
+        : "";
+    throw new Error(`no video "${name}" in ${publicDir}${hint}`);
+  }
+  return found;
+};

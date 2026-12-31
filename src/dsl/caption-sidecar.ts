@@ -1,4 +1,11 @@
-import type { Caption } from "@remotion/captions";
+// One spoken token.
+export interface Caption {
+  text: string;
+  startMs: number;
+  endMs: number;
+  timestampMs: number | null;
+  confidence: number | null;
+}
 
 export type CaptionWithSentence = Caption & {
   sentenceId?: string;
@@ -9,7 +16,7 @@ export type CaptionWithSentence = Caption & {
 const finiteNumber = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value);
 
-// Accepts sentence transcripts and Remotion's flat Caption[]. Sentence
+// Accepts sentence transcripts and a flat Caption[]. Sentence
 // membership stays on each flattened token for sentence-scoped triggers.
 export const parseCaptionSidecar = (
   value: unknown,

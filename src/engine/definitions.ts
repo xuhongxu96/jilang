@@ -1,12 +1,11 @@
-// The pure half of the registry: per-type prop schemas (pass-2 validation),
-// default styles and child policy. No React imports — the DSL layer depends
-// only on this half, so it stays importable outside the browser.
+// The component types: their prop schemas (pass-2 validation), default styles
+// and child policy. native/core/src/nodes/ draws them.
 
 import { z } from "zod";
 import { StyleMap } from "../dsl/types";
 import { imageSchema, shapeSchema, textSchema } from "./prop-schemas";
 
-export interface NodeDefinition {
+interface NodeDefinition {
   schema: z.ZodType;
   defaults: StyleMap;
   acceptsChildren: boolean;
@@ -133,7 +132,7 @@ export const definitions: Record<string, NodeDefinition> = {
       muted: z.boolean().default(false),
       loop: z.boolean().default(false),
     }),
-    defaults: { width: "100%", height: "100%", objectFit: "cover" },
+    defaults: { width: "100%", height: "100%", objectFit: "contain" },
     acceptsChildren: false,
   },
   audio: {

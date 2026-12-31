@@ -45,16 +45,6 @@
       - duration: 5s
   error: 'test.yaml: circular "extends" between style classes: a → b → a'
 
-- name: unknown google font
-  video: |
-    fonts:
-      display: { google: Comic Sans MS }
-    scenes:
-      - duration: 5s
-  error: 'test.yaml: fonts.display: Google font "Comic Sans MS" is not in the
-    bundled allowlist (Inter, Montserrat, Noto Sans SC, Noto Sans TC, Noto Serif
-    SC, Poppins, Roboto). Use one of those or a local "file:" font.'
-
 - name: unknown position keyword
   video: |
     scenes:
@@ -64,6 +54,15 @@
   error: 'test.yaml: scenes[0].children[0]: unknown position "top-lft"; use one of
     bottom, bottom-left, bottom-right, center, left, right, top, top-left,
     top-right or a CSS position value'
+
+- name: unknown style key
+  video: |
+    scenes:
+      - duration: 5s
+        children:
+          - { type: text, text: hi, style: { colour: red } }
+  error: 'test.yaml: scenes[0].children[0]: unknown style key "colour";
+    docs/styles.md lists the supported ones'
 
 - name: local font with bad style
   video: |

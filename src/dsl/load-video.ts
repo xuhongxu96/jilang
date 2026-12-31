@@ -1,6 +1,5 @@
 // Loads everything a video YAML refers to and resolves it. Where files come
-// from is injected: calculateMetadata fetches them over HTTP, the Node scripts
-// read them from disk.
+// from is injected: the scripts read them from disk, the tests from memory.
 
 import { CaptionWithSentence, parseCaptionSidecar } from "./caption-sidecar";
 import { listIncludes, parseSpec } from "./parse";
@@ -99,7 +98,7 @@ const loadLotties = async (
   return dataBySrc;
 };
 
-export interface LoadedVideo {
+interface LoadedVideo {
   video: ResolvedVideo;
   captionsByTrack: Record<string, CaptionWithSentence[]>;
 }

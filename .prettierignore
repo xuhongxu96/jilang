@@ -2,8 +2,9 @@
 docs
 
 # Generated
+native/core/tests
+src/engine/style-keys.json
 package-lock.json
-src/Root.tsx
 
 # Content
 out

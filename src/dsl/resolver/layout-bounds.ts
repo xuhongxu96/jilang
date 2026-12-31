@@ -98,6 +98,7 @@ export const checkTextBounds = (
   if (
     raw.type !== "text" ||
     !NO_WRAP.has(whiteSpace) ||
+    css.textOverflow === "ellipsis" ||
     typeof css.fontSize !== "number"
   ) {
     return;

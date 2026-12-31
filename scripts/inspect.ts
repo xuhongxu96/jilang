@@ -1,11 +1,11 @@
 // Resolves videos without rendering and prints their timeline.
-//   npm run inspect -- <video.yaml> [...]
+//   npm run inspect -- <video> [...]
 //   npm run inspect -- --all        only checks that every video resolves
 
 import { loadVideo } from "../src/dsl/load-video";
 import { ResolvedVideo } from "../src/dsl/types";
-import { listVideos } from "./lib/content";
-import { nodeSource, toYamlFile } from "./lib/node-source";
+import { findVideo, listVideos } from "./lib/content";
+import { nodeSource } from "./lib/node-source";
 
 const seconds = (frames: number, fps: number) =>
   `${(frames / fps).toFixed(1)}s`;
@@ -35,13 +35,13 @@ const printVideo = (yamlFile: string, video: ResolvedVideo): void => {
 
 const args = process.argv.slice(2);
 if (args.length === 0) {
-  console.error("usage: npm run inspect -- <video.yaml> [...] | --all");
+  console.error("usage: npm run inspect -- <video> [...] | --all");
   process.exit(2);
 }
 const checkAll = args.includes("--all");
 const files = checkAll
   ? listVideos().map(({ yamlFile }) => yamlFile)
-  : args.map(toYamlFile);
+  : args.map((name) => findVideo(name).yamlFile);
 
 let failures = 0;
 for (const yamlFile of files) {

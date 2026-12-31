@@ -3,15 +3,14 @@
     "target": "ES2022",
     "module": "esnext",
     "moduleResolution": "bundler",
-    "jsx": "react-jsx",
     "strict": true,
     "noEmit": true,
     "lib": ["es2024"],
-    "types": ["node", "web"],
+    "types": ["node"],
     "esModuleInterop": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "noUnusedLocals": true
   },
-  "include": ["src", "scripts", "tests", "remotion.config.ts"]
+  "include": ["src", "scripts", "tests"]
 }

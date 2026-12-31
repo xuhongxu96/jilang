@@ -46,8 +46,8 @@ scenes:                     # the timeline; at least one
 
 | Field | Default | Meaning |
 | --- | --- | --- |
-| `id` | required | Globally unique Chinese Remotion composition id. |
-| `title` | file name | Composition title. |
+| `id` | required | Unique name of the video. Commands take it, and exports are named after it. |
+| `title` | file name | Title shown in tools. |
 | `format` | `vertical` | `vertical` 1080×1920, `landscape` 1920×1080, `square` 1080×1080, or explicit `{ width, height }`. |
 | `fps` | `30` | 1–120. All resolved times are integer frames at this rate. |
 | `params` | `{}` | Tunable scalars referenced as `${name}` — see [Params](#params). |
@@ -390,4 +390,4 @@ scenes:
       - { type: text, text: Come here!, if: "${showGlosses}" }
 ```
 
-Edit values in the YAML and refresh the Studio. CLI override: `npx remotion render 示例视频 --props='{"yamlFile":"videos/示例视频/video.yaml","params":{"accent":"#FF5A36"}}'`.
+Edit values in the YAML, or override them for one export: `npm run render -- 示例视频 --params '{ "accent": "#FF5A36" }'`.

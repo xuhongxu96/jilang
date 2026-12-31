@@ -1,8 +1,11 @@
-import { config } from "@remotion/eslint-config-flat";
+import js from "@eslint/js";
+import { defineConfig } from "eslint/config";
+import tseslint from "typescript-eslint";
 
-export default [
-  { ignores: ["docs", "out", "public"] },
-  ...config,
+export default defineConfig(
+  { ignores: ["docs", "native", "out", "public"] },
+  js.configs.recommended,
+  tseslint.configs.recommended,
   {
     rules: {
       // `const { dropped, ...rest } = value` is how keys are removed here.
@@ -12,9 +15,4 @@ export default [
       ],
     },
   },
-  {
-    // `transition` is a key of the video language there, not a CSS transition.
-    files: ["src/dsl/**"],
-    rules: { "@remotion/non-pure-animation": "off" },
-  },
-];
+);

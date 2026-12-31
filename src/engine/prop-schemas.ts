@@ -6,10 +6,7 @@ import { zRect } from "../dsl/schema/rect";
 import { parseCurve } from "./curves";
 import { parseInlineSegments, TextSegment } from "./text-markup";
 
-// `.gif` sources render via @remotion/gif (frame-synced); everything else
-// is a plain <Img>. Shared between schema validation and the component.
-export const isGifSrc = (src: string): boolean =>
-  /\.gif$/i.test(src.split(/[?#]/)[0]);
+const isGifSrc = (src: string): boolean => /\.gif$/i.test(src.split(/[?#]/)[0]);
 
 export const textSchema = z
   .strictObject({

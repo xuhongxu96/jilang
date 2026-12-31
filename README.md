@@ -1,9 +1,9 @@
 # jilang
 
-Describe a video in a YAML file; the engine renders it with
-[Remotion](https://remotion.dev). Layout, styling, animation, captions and
-timing are all declared there, and animations can be anchored to the words of
-the narration.
+Describe a video in a YAML file; a native engine draws it on the GPU. Layout,
+styling, animation, captions and timing are all declared there, and animations
+can be anchored to the words of the narration. The preview window and the
+export share the same renderer, so what you see is what you get.
 
 ```yaml
 id: 示例视频
@@ -31,16 +31,41 @@ The full language reference is in [`docs/`](docs/README.md).
 
 ## Getting started
 
-Needs Node 22 or later, and ffmpeg for `render`, `strip`, `vr` and
-`audit:overlap`.
+Runs on macOS; developed and tested on Apple silicon. You need:
+
+- the Xcode command line tools: `xcode-select --install`
+- [Node](https://nodejs.org) 22 or later
+- a current [Rust](https://rustup.rs)
+- ffmpeg: `brew install ffmpeg`
 
 ```console
 npm install
-npm run dev                             # Remotion Studio
+npm run dev -- 看懂Transformer           # preview window
 npm run render -- 看懂Transformer        # → out/看懂Transformer.mp4
 ```
 
-Editing a YAML refreshes the Studio.
+**The first run takes a while.** It compiles the engine, including the
+[Skia](https://skia.org) graphics library: about five minutes on an Apple M3.
+The result stays in `native/target`; later runs start at once.
+
+## The preview
+
+Saving a YAML, or any file the video uses, updates the picture and keeps the
+position. Mistakes in the YAML are shown in the window, with their place in the
+file.
+
+| Key                 |                                     |
+| ------------------- | ----------------------------------- |
+| Space               | play or pause                       |
+| ← →, with Shift     | one frame, one second               |
+| Home, End           | first or last frame                 |
+| `[` `]`             | slower or faster, at the same pitch |
+| `i` `o`, `x` or Esc | start and end of a loop, no loop    |
+| ⌘F or `/`           | find a video                        |
+| ⌘E                  | export the open video               |
+
+Sound sets the pace: when a frame is late, the picture skips ahead instead of
+falling behind.
 
 ## The example
 
@@ -84,35 +109,53 @@ reference.
 
 ## Commands
 
-| Command                                    |                                                          |
-| ------------------------------------------ | -------------------------------------------------------- |
-| `npm run dev`                              | Studio, with new videos picked up automatically          |
-| `npm run render -- <id> [output] [flags]`  | render and strip container metadata                      |
-| `npm run still -- <id> <output> --frame=N` | render one frame                                         |
-| `npm run inspect -- <video.yaml>`          | resolve and print the timeline, captions and warnings    |
-| `npm run inspect -- --all`                 | check that every video resolves                          |
-| `npm run audit:videos`                     | ids, missing assets, cross-video dependencies            |
-| `npm run audit:overlap -- <video.yaml>`    | frame-accurate overlap, pacing and timing defects        |
-| `npm run vr [-- --update]`                 | compare stills with the content repository's `tests/vr/` |
-| `npm test`                                 | engine tests                                             |
-| `npm run lint` / `npm run format`          | ESLint, TypeScript and Prettier                          |
-| `npm run docs`                             | refresh the tables in `docs/`                            |
+A `<video>` is an id or the path of a YAML file.
+
+| Command                              |                                                          |
+| ------------------------------------ | -------------------------------------------------------- |
+| `npm run dev [-- <video>]`           | preview; without a name, the last edited video           |
+| `npm run render -- <video> [output]` | export, by default to `out/<id>.mp4`                     |
+| `npm run still -- <video> <frame> …` | draw single frames to `out/<id>/`                        |
+| `npm run inspect -- <video>`         | resolve and print the timeline, captions and warnings    |
+| `npm run inspect -- --all`           | check that every video resolves                          |
+| `npm run audit:videos`               | ids, missing assets, cross-video dependencies            |
+| `npm run audit:overlap -- <video>`   | frame-accurate overlap, pacing and timing defects        |
+| `npm run vr [-- --update]`           | compare stills with the content repository's `tests/vr/` |
+| `npm test` / `npm run test:native`   | tests of the language / of the engine                    |
+| `npm run lint` / `npm run format`    | ESLint, TypeScript and Prettier                          |
+| `npm run docs`                       | refresh the tables in `docs/`                            |
+
+`render` takes these options:
+
+- `--quality draft|standard|high`: `draft` is quick, `high` is slow and best
+- `--scale 0.5`: a smaller picture
+- `--frames 120-240`: only a part
+- `--params '{ "accent": "#FF5A36" }'`: other values for the `params` of the YAML
+
+### The cache
+
+`.cache` holds downloaded fonts and small copies of video clips, which keep the
+preview fluent; exports read the originals. What was not used for 30 days is
+deleted, and so is the oldest part of anything beyond 10 GB. You can delete the
+folder at any time.
 
 ## How it works
 
 ```
-YAML ─→ parse (zod, 2 passes) ─→ resolve (in calculateMetadata)
-     ─→ plain-JSON ResolvedVideo ─→ <DslVideo> renders synchronously
+YAML ─→ parse (zod, 2 passes) ─→ resolve ─→ plain-JSON ResolvedVideo
+     ─→ native engine: animate → lay out → draw ─→ window or mp4
 ```
 
-| Path                |                                                                         |
-| ------------------- | ----------------------------------------------------------------------- |
-| `src/dsl/`          | the language: `expand/` (templates), `schema/`, `parse.ts`, `resolver/` |
-| `src/engine/`       | component definitions and registry, animations, styles, fonts           |
-| `src/components/`   | React components, all generic                                           |
-| `src/compositions/` | the one composition that plays a resolved video                         |
-| `scripts/`          | command-line tools, audits and the docs generator                       |
-| `tests/`            | engine tests; `tests/errors/` lists every error message                 |
+| Path             |                                                                         |
+| ---------------- | ----------------------------------------------------------------------- |
+| `src/dsl/`       | the language: `expand/` (templates), `schema/`, `parse.ts`, `resolver/` |
+| `src/engine/`    | component types, animation presets, styles, fonts                       |
+| `native/core/`   | the renderer: animation, layout, text, painting, sound                  |
+| `native/gpu/`    | Metal, through Skia Graphite                                            |
+| `native/export/` | writes videos and stills                                                |
+| `native/studio/` | the preview window                                                      |
+| `scripts/`       | command-line tools, audits and the docs generator                       |
+| `tests/`         | language tests; `tests/errors/` lists every error message               |
 
 Contributor rules and invariants are in [`AGENTS.md`](AGENTS.md).
 
@@ -122,5 +165,3 @@ Contributor rules and invariants are in [`AGENTS.md`](AGENTS.md).
   [Apache License 2.0](LICENSE): use, change and publish it freely.
 - **The fonts** in `public/fonts/` are under the
   [SIL Open Font License](public/fonts/LICENSE.txt).
-- **Remotion**, which this engine depends on, has [its own license](https://www.remotion.dev/license);
-  some companies need a paid one.

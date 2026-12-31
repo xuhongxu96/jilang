@@ -37,7 +37,7 @@ export const createContext = (
   const warn = (message: string) => {
     warnings.push(message);
   };
-  const { fonts, familyByAlias } = resolveFontSpecs(spec.fonts, fail);
+  const { fonts, familyByAlias } = resolveFontSpecs(spec.fonts);
   const flatClasses = flattenClasses(spec.styles, fail);
   const failAt =
     (path: string): Fail =>

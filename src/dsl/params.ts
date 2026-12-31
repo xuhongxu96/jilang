@@ -4,8 +4,7 @@
 // "${name}" is replaced by the typed value (numbers stay numbers, booleans
 // stay booleans — that is what makes `fontSize: "${captionSize}"` and
 // `if: "${showGlosses}"` work), while embedded references interpolate as
-// strings. Everything here is pure and runs both in calculateMetadata and
-// in the Node test scripts.
+// strings. Everything here is pure.
 
 import { mapStrings } from "./expand/raw-map";
 import { Fail, ParamMap, ParamValue } from "./types";

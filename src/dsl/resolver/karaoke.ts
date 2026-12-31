@@ -1,7 +1,7 @@
 // Aligns a text node with the spoken captions, producing the character ranges
 // the text component highlights as they are said.
 
-import type { Caption } from "@remotion/captions";
+import type { Caption } from "../caption-sidecar";
 import { KaraokeRange, RawNode } from "../types";
 import { ResolveContext } from "./context";
 import { Speech } from "./speech";

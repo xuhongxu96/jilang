@@ -221,18 +221,15 @@ scenes:
   image: {
     summary: "Static image, or a frame-synced animated GIF.",
     body:
-      "Renders PNG / JPG / WebP / SVG from `public/` (or a full URL) as a " +
-      "plain image. A `.gif` src switches to `@remotion/gif`: playback is " +
-      "locked to the timeline, so renders are deterministic and `loop` / " +
+      "Draws PNG / JPG / WebP / SVG files from `public/`. A `.gif` plays " +
+      "locked to the timeline, so exports are deterministic and `loop` / " +
       "`playbackRate` behave frame-exactly. Size via the `width` / `height` / " +
       "`fit` style keys; zoom into part of the frame with `crop`.",
     props: {
       src:
-        "Path under `public/` or a full URL. `.gif` extensions select " +
-        "frame-synced GIF playback.",
+        "Path under `public/`. `.gif` extensions select frame-synced playback.",
       gif:
-        "Force GIF mode for extension-less URLs (otherwise they fall back " +
-        "to the static path and would render frozen).",
+        "Force GIF mode for a file without the `.gif` extension.",
       loop:
         "GIF only — `true` (default) loops; `false` pauses on the last " +
         "frame.",
@@ -263,13 +260,12 @@ scenes:
   lottie: {
     summary: "Plays a Lottie vector animation, synced to the timeline.",
     body:
-      "Plays a [Lottie](https://lottiefiles.com) `.json` animation via " +
-      "`@remotion/lottie`. The animation data is fetched once at metadata " +
-      "time and embedded in the resolved props — components never fetch — " +
-      "so keep files reasonably small (the resolver warns above ~1.5 MB). " +
+      "Plays a [Lottie](https://lottiefiles.com) `.json` animation. " +
+      "Its data becomes part of the resolved video, so keep files " +
+      "reasonably small (the resolver warns above ~1.5 MB). " +
       "Size it with `width` / `height` styles.",
     props: {
-      src: "A `.json` Lottie file under `public/` (or a full URL).",
+      src: "A `.json` Lottie file under `public/`.",
       loop: "Restart when the animation ends.",
       playbackRate: "Speed multiplier.",
       direction: "Play forward or backward.",
@@ -282,12 +278,13 @@ scenes:
   video: {
     summary: "Embedded video clip, filling its box.",
     body:
-      "Plays a video file via `@remotion/media`, frame-synced to the " +
-      "timeline. Defaults to filling its parent (`width/height: 100%`, " +
-      "`objectFit: cover`); override via styles for picture-in-picture " +
+      "Plays a video file, frame-synced to the timeline. The preview " +
+      "plays a small copy, which it makes on first use; exports read the " +
+      "original. Defaults to filling its parent (`width/height: 100%`, " +
+      "`objectFit: contain`); override via styles for picture-in-picture " +
       "boxes.",
     props: {
-      src: "Path under `public/` or a full URL.",
+      src: "Path under `public/`.",
       volume: "0–2 multiplier.",
       muted: "Silence the clip's audio entirely.",
       loop: "Restart the clip when it ends.",
@@ -305,7 +302,7 @@ scenes:
       "across scene transitions, use an audio track instead — tracks " +
       "live outside the transition series.",
     props: {
-      src: "Path under `public/` or a full URL.",
+      src: "Path under `public/`.",
       volume: "0–2 multiplier.",
       loop: "Restart when the file ends.",
     },

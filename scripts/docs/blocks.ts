@@ -2,13 +2,13 @@
 
 import { ENVELOPE_KEYS } from "../../src/dsl/envelope";
 import { definitions, KNOWN_TYPES } from "../../src/engine/definitions";
-import { SUPPORTED_GOOGLE_FONTS } from "../../src/engine/fonts";
 import {
   INHERITED_KEYS,
   POSITION_KEYWORDS,
   SHADOWS,
 } from "../../src/engine/styles";
 import { PRESETS } from "../../src/engine/animations";
+import CSS_KEYS from "../../src/engine/style-keys.json";
 import {
   componentDocs,
   componentKeyDocs,
@@ -105,6 +105,7 @@ export const blocks: Record<string, () => string> = {
       ]),
     ),
   "inherited-keys": () => INHERITED_KEYS.map(inlineCode).join(" "),
+  "css-keys": () => CSS_KEYS.map(inlineCode).join(" "),
   "style-keys": () =>
     table(
       ["Key", "Maps to", "Notes"],
@@ -134,5 +135,4 @@ export const blocks: Record<string, () => string> = {
       ["Key", "Meaning"],
       componentKeyDocs.map((r) => [inlineCode(r.key), r.notes]),
     ),
-  "google-fonts": () => SUPPORTED_GOOGLE_FONTS.map(inlineCode).join(", "),
 };

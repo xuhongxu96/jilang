@@ -1,13 +1,13 @@
-// The heart of the engine. Runs inside calculateMetadata and turns a validated
+// The heart of the language. Turns a validated
 // RawSpec plus caption/duration data into a fully resolved, plain-JSON
 // ResolvedVideo. Everything time-related becomes integer frames here, so the
-// composition renders purely synchronously. Stages, in order:
+// engine only has to draw. Stages, in order:
 //
 //   speech (tracks + captions) → timeline (scenes + transitions)
 //   → node windows (triggers + signals) → node tree (styles + animations)
 //   → audio and caption tracks
 
-import type { Caption } from "@remotion/captions";
+import type { Caption } from "../caption-sidecar";
 import { mergeStyles, pickInherited } from "../../engine/styles";
 import {
   RawSpec,

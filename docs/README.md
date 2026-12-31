@@ -7,24 +7,22 @@
 ## How a video is built
 
 ```text
-videos/<topic>/*.yaml ─→ parse (zod, 2 passes) ─→ resolver (calculateMetadata)
+videos/<topic>/*.yaml ─→ parse (zod, 2 passes) ─→ resolver
                                                      │  scene boundaries → transitions
                                                      │  → signals → triggers (frames)
                                                      │  → style cascade → caption pages
                                                      ▼
-                              plain-JSON ResolvedVideo ─→ <DslVideo> renders synchronously
+                              plain-JSON ResolvedVideo ─→ native engine draws each frame
 ```
 
-Everything async (YAML, caption JSON, media durations, lottie data) happens in
-`calculateMetadata`. The composition receives a fully resolved, frame-exact,
-JSON-serializable spec; components never fetch or guess.
+Everything the language decides (triggers, captions, styles, timing) is settled
+before the first frame is drawn. The engine receives a fully resolved,
+frame-exact JSON document and never guesses.
 
 ## Gotchas
 
 - Quote YAML strings that contain `{`: inline ruby markup collides with
   flow-mapping syntax. Quote values with commas inside flow mappings too.
-- New YAML files need `npm run gen` and a Studio restart; edits to existing ones
-  only need a browser refresh.
 - `word:` anchors depend on the transcript. Check them against the sibling
   caption JSON when either changes.
 - Prefer `animate:` with `when:` over a late `at:` for in-flow elements: enter

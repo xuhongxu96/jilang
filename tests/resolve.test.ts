@@ -62,6 +62,28 @@ scenes:
   });
 });
 
+describe("styles", () => {
+  it("lets a shorthand replace the longhands before it", async () => {
+    const box = firstNode(
+      await resolveInline({
+        video: `
+styles:
+  a: { paddingTop: 5, borderTop: 1px solid red, borderRadius: 8 }
+scenes:
+  - duration: 1s
+    children:
+      - { type: box, class: a, style: { padding: 10, border: none, paddingLeft: 3, placeItems: stretch } }
+`,
+      }),
+    );
+    assert.equal(box.css.paddingTop, undefined);
+    assert.equal(box.css.paddingLeft, 3);
+    assert.equal(box.css.borderTop, undefined);
+    assert.equal(box.css.borderRadius, 8);
+    assert.equal(box.css.alignItems, undefined);
+  });
+});
+
 describe("templates", () => {
   it("expands includes, decorations, repeat and use", async () => {
     const video = await resolveInline({

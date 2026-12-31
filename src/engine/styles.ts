@@ -1,9 +1,13 @@
 // Style system: CSS-like classes with `extends` chains, an explicit
 // inheritance whitelist that the resolver threads down the node tree, and a
-// translation from friendly DSL keys to React CSSProperties. Everything here
-// is pure and runs inside calculateMetadata.
+// translation from friendly DSL keys to CSS properties. Everything here
+// is pure.
 
 import { StyleClassRaw, StyleMap, StyleValue } from "../dsl/types";
+import styleKeys from "./style-keys.json";
+
+// The CSS properties that native/core/src/style/ draws.
+const CSS_KEYS = new Set(styleKeys);
 
 // Friendly keys that flow from parents to children (CSS-inheritance-like,
 // but resolved explicitly so each node's flat `css` is self-contained).
@@ -70,11 +74,45 @@ export const SHADOWS: Record<string, string> = {
   none: "none",
 };
 
+// A shorthand replaces what came before it, down to its longhands: a class
+// may set `paddingTop` and a node `padding`.
+const LONGHANDS: Record<string, RegExp> = {
+  padding: /^padding[A-Z]/,
+  margin: /^margin[A-Z]/,
+  inset: /^(inset[A-Z]\w*|top|right|bottom|left)$/,
+  gap: /^(rowGap|columnGap)$/,
+  border: /^border(Top|Right|Bottom|Left)?(Width|Style|Color)?$/,
+  borderRadius: /^border\w+Radius$/,
+  radius: /^border\w+Radius$/,
+  background: /^background[A-Z]/,
+  outline: /^outline(Width|Style|Color)$/,
+  flex: /^flex(Grow|Shrink|Basis)$/,
+  flexFlow: /^flex(Direction|Wrap)$/,
+  overflow: /^overflow[XY]$/,
+  placeItems: /^(align|justify)Items$/,
+  placeSelf: /^(align|justify)Self$/,
+  placeContent: /^(align|justify)Content$/,
+  gridArea: /^grid(Row|Column)/,
+  textDecoration: /^textDecoration[A-Z]/,
+};
+
+const override = (target: StyleMap, source: StyleMap): StyleMap => {
+  for (const key of Object.keys(source)) {
+    const longhands = LONGHANDS[key];
+    for (const earlier of longhands ? Object.keys(target) : []) {
+      if (earlier !== key && longhands.test(earlier)) {
+        delete target[earlier];
+      }
+    }
+  }
+  return Object.assign(target, source);
+};
+
 export const mergeStyles = (...maps: (StyleMap | undefined)[]): StyleMap => {
   const out: StyleMap = {};
   for (const map of maps) {
     if (map) {
-      Object.assign(out, map);
+      override(out, map);
     }
   }
   return out;
@@ -119,10 +157,10 @@ export const flattenClasses = (
     visiting.add(name);
     const merged: StyleMap = {};
     for (const parent of cls.extends) {
-      Object.assign(merged, visit(parent, [...chain, name]));
+      override(merged, visit(parent, [...chain, name]));
     }
     visiting.delete(name);
-    Object.assign(merged, cls.props);
+    override(merged, cls.props);
     flat[name] = merged;
     return merged;
   };
@@ -147,12 +185,12 @@ export const styleFromClassList = (
         `unknown style class "${name}"; available: ${Object.keys(flat).sort().join(", ") || "(none)"}`,
       );
     }
-    Object.assign(out, cls);
+    override(out, cls);
   }
   return out;
 };
 
-// "48 64" → "48px 64px"; numbers pass through (React appends px itself).
+// "48 64" → "48px 64px"; numbers pass through as they are.
 const pxify = (value: StyleValue): StyleValue => {
   if (typeof value === "number") {
     return value;
@@ -200,8 +238,8 @@ const CSS_POSITIONS = new Set([
   "sticky",
 ]);
 
-// Maps friendly DSL keys to DOM-ready CSS; unknown keys pass through
-// unchanged so any camelCase CSS property just works.
+// Maps friendly DSL keys to CSS; the camelCase CSS properties in
+// style-keys.json pass through unchanged.
 export const toCSS = (
   style: StyleMap,
   resolveFontAlias: (alias: string) => string,
@@ -264,6 +302,11 @@ export const toCSS = (
         position = value;
         break;
       default:
+        if (!CSS_KEYS.has(key) && !key.startsWith("--")) {
+          fail(
+            `unknown style key "${key}"; docs/styles.md lists the supported ones`,
+          );
+        }
         css[key] = value;
     }
   }

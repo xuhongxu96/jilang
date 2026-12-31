@@ -316,13 +316,3 @@ export interface ResolvedVideo {
   scenes: ResolvedScene[];
   warnings: string[];
 }
-
-// Props of the DslVideo composition. `spec` is null until calculateMetadata
-// has run; afterwards it carries the fully resolved video. (A type alias —
-// not an interface — so it satisfies Remotion's Record<string, unknown>.)
-export type DslCompositionProps = {
-  yamlFile: string;
-  // Optional one-off overrides of the YAML's params: block, passed via --props.
-  params?: ParamMap;
-  spec?: ResolvedVideo | null;
-};

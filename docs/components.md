@@ -1,6 +1,6 @@
 # Components
 
-Every node in a scene has a `type:` naming one of the components below, plus the shared [envelope keys](schema.md#node-envelope) (`id, if, class, style, at, until, animate, stagger, children`). Type-specific props sit directly on the node and are validated against the component's schema with friendly YAML-path errors. Components are registered in `src/engine/definitions.ts` (schema + default styles, pure) and `src/engine/registry.tsx` (React component) — adding a type is one entry in each.
+Every node in a scene has a `type:` naming one of the components below, plus the shared [envelope keys](schema.md#node-envelope) (`id, if, class, style, at, until, animate, stagger, children`). Type-specific props sit directly on the node and are validated against the component's schema with friendly YAML-path errors. A type has an entry in `src/engine/definitions.ts` (schema and default styles) and a file in `native/core/src/nodes/` that draws it.
 
 <!-- generated: component-list -->
 
@@ -33,7 +33,7 @@ Invisible; plays for the node's visible window (`at:` / `until:` apply). For con
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `src` | `string` (non-empty) | yes | — | Path under `public/` or a full URL. |
+| `src` | `string` (non-empty) | yes | — | Path under `public/`. |
 | `volume` | `number` (0–2) | no | `1` | 0–2 multiplier. |
 | `loop` | `boolean` | no | `false` | Restart when the file ends. |
 
@@ -251,12 +251,12 @@ Example:
 
 *Leaf, no children.*
 
-Renders PNG / JPG / WebP / SVG from `public/` (or a full URL) as a plain image. A `.gif` src switches to `@remotion/gif`: playback is locked to the timeline, so renders are deterministic and `loop` / `playbackRate` behave frame-exactly. Size via the `width` / `height` / `fit` style keys; zoom into part of the frame with `crop`.
+Draws PNG / JPG / WebP / SVG files from `public/`. A `.gif` plays locked to the timeline, so exports are deterministic and `loop` / `playbackRate` behave frame-exactly. Size via the `width` / `height` / `fit` style keys; zoom into part of the frame with `crop`.
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `src` | `string` (non-empty) | yes | — | Path under `public/` or a full URL. `.gif` extensions select frame-synced GIF playback. |
-| `gif` | `boolean` | no | — | Force GIF mode for extension-less URLs (otherwise they fall back to the static path and would render frozen). |
+| `src` | `string` (non-empty) | yes | — | Path under `public/`. `.gif` extensions select frame-synced playback. |
+| `gif` | `boolean` | no | — | Force GIF mode for a file without the `.gif` extension. |
 | `loop` | `boolean` | no | — | GIF only — `true` (default) loops; `false` pauses on the last frame. |
 | `playbackRate` | `number` (> 0) | no | — | GIF only — speed multiplier. |
 | `crop` | `any[]` | no | — | Show only a sub-rectangle `[x, y, w, h]` of the displayed frame (0–1 fractions), centred and scaled to cover the box (no distortion). This is a *static* crop / the starting view; for an animated focus-zoom (Ken Burns) add one or more `{ preset: crop, to, when }` entries to the node's `animate:` list — each glides the view to its `to:` rect, resuming from where the previous one settled. |
@@ -279,11 +279,11 @@ Example:
 
 *Leaf, no children.*
 
-Plays a [Lottie](https://lottiefiles.com) `.json` animation via `@remotion/lottie`. The animation data is fetched once at metadata time and embedded in the resolved props — components never fetch — so keep files reasonably small (the resolver warns above ~1.5 MB). Size it with `width` / `height` styles.
+Plays a [Lottie](https://lottiefiles.com) `.json` animation. Its data becomes part of the resolved video, so keep files reasonably small (the resolver warns above ~1.5 MB). Size it with `width` / `height` styles.
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `src` | `string` (non-empty) | yes | — | A `.json` Lottie file under `public/` (or a full URL). |
+| `src` | `string` (non-empty) | yes | — | A `.json` Lottie file under `public/`. |
 | `loop` | `boolean` | no | `true` | Restart when the animation ends. |
 | `playbackRate` | `number` (> 0) | no | `1` | Speed multiplier. |
 | `direction` | `forward \| backward` | no | `"forward"` | Play forward or backward. |
@@ -426,11 +426,11 @@ Example:
 
 *Leaf, no children.*
 
-Plays a video file via `@remotion/media`, frame-synced to the timeline. Defaults to filling its parent (`width/height: 100%`, `objectFit: cover`); override via styles for picture-in-picture boxes.
+Plays a video file, frame-synced to the timeline. The preview plays a small copy, which it makes on first use; exports read the original. Defaults to filling its parent (`width/height: 100%`, `objectFit: contain`); override via styles for picture-in-picture boxes.
 
 | Prop | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
-| `src` | `string` (non-empty) | yes | — | Path under `public/` or a full URL. |
+| `src` | `string` (non-empty) | yes | — | Path under `public/`. |
 | `volume` | `number` (0–2) | no | `1` | 0–2 multiplier. |
 | `muted` | `boolean` | no | `false` | Silence the clip's audio entirely. |
 | `loop` | `boolean` | no | `false` | Restart the clip when it ends. |
@@ -440,7 +440,7 @@ Default styles:
 ```yaml
 width: 100%
 height: 100%
-objectFit: cover
+objectFit: contain
 ```
 
 Example:

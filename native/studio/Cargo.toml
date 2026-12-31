@@ -1,0 +1,21 @@
+[package]
+name = "jilang-studio"
+description = "The preview window of jilang"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+cpal = "0.18"
+jilang-core.workspace = true
+jilang-gpu.workspace = true
+objc2.workspace = true
+objc2-app-kit = { version = "0.3", features = ["NSView", "NSResponder", "objc2-quartz-core"] }
+objc2-core-foundation = "0.3"
+objc2-metal.workspace = true
+objc2-quartz-core = { version = "0.3", features = ["CALayer", "CAMetalLayer", "objc2-core-foundation", "objc2-metal"] }
+serde.workspace = true
+serde_json.workspace = true
+skia-safe.workspace = true
+winit = "0.30"

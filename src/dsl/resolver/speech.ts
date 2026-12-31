@@ -2,7 +2,7 @@
 // word-level captions on the global timeline. Word triggers, markers, karaoke,
 // ducking and the caption tracks all read from here, so they cannot drift.
 
-import type { Caption } from "@remotion/captions";
+import type { Caption } from "../caption-sidecar";
 import type { CaptionWithSentence } from "../caption-sidecar";
 import { RawAudioTrack, RawCaptionsTrack } from "../types";
 import { ResolveContext } from "./context";

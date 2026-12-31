@@ -6,7 +6,6 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, renameSync, rmSync, statSync } from "node:fs";
 import path from "node:path";
-import { metadataStripArgs } from "./lib/run";
 
 const VIDEO_FILE = /\.(mp4|mov|m4v|webm|mkv)$/i;
 
@@ -27,7 +26,12 @@ const strip = (file: string): boolean => {
   const temporary = `${file}.strip-tmp${path.extname(file)}`;
   const { status } = spawnSync(
     "ffmpeg",
-    ["-v", "error", ...metadataStripArgs(file, temporary)],
+    [
+      ...["-v", "error", "-y", "-i", file, "-map", "0"],
+      ...["-map_metadata", "-1", "-c", "copy"],
+      ...(/\.(mp4|mov|m4v)$/i.test(file) ? ["-movflags", "+faststart"] : []),
+      temporary,
+    ],
     { stdio: "inherit" },
   );
   if (status !== 0) {
